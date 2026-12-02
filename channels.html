@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" data-story-mode="false" data-font-size="md">
+<!-- ==================== [KHU_VỰC: HEAD_META_VA_TAB_ICON] ==================== -->
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Danh bạ Hội viên, Sử gia, Hội trưởng và Họa sĩ Fanart Công hội Hoa Hướng Dương">
+  <title>Thành viên &amp; Fanart — Công hội Hoa Hướng Dương</title>
+
+  <!-- [ĐIỂM CHỜ TÍCH HỢP / HOOK]: TAB ICON (FAVICON)
+       Chừa trống theo quy chuẩn Text-First. Sau này gắn đường dẫn icon tại đây:
+       <link rel="icon" type="image/png" href="./assets/tab-icon.png"> -->
+
+  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/osahan.css" rel="stylesheet">
+  <link href="css/sunflower-theme.css" rel="stylesheet">
+</head>
+<!-- ==================== [/KHU_VỰC: HEAD_META_VA_TAB_ICON] ==================== -->
+
+<body id="page-top" data-page="channels">
+  <!-- ==================== [KHU_VỰC: NAVBAR_AND_ROLE_SWITCHER] ==================== -->
+  <nav class="navbar navbar-expand navbar-light static-top osahan-nav sticky-top">
+    <!-- [HÀNH ĐỘNG]: Thu gọn/mở rộng thanh bên (.sidebar).
+         [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+         [KẾT QUẢ]: Đóng/mở cột điều hướng trái. -->
+    <button class="btn btn-link btn-sm order-1 order-sm-0" id="sidebarToggle" type="button">
+      <span class="text-icon-slot">[Menu]</span>
+    </button>
+
+    <!-- [HÀNH ĐỘNG]: Bấm 5 lần liên tiếp vào logo chữ để kích hoạt Easter Egg.
+         [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+         [KẾT QUẢ]: Bung ánh sáng vàng và lời chúc từ Su kem. -->
+    <button type="button" id="guild-logo-btn" class="logo-text-btn ml-2 mr-2" data-slot="guild-logo">
+      <span class="text-icon-slot" data-i18n="slot_logo_tag">[LOGO CÔNG HỘI]</span>
+      <span class="d-none d-md-inline" data-i18n="brand_title">Công hội Hoa Hướng Dương</span>
+    </button>
+
+    <ul class="navbar-nav ml-auto osahan-right-navbar">
+      <li class="nav-item d-none d-lg-flex align-items-center">
+        <div class="sg-role-bar" role="group" aria-label="Thanh chuyển vai trò kiểm thử">
+          <span class="small font-weight-bold mr-1" data-i18n="role_sim_label">Vai trò thử:</span>
+          <!-- [HÀNH ĐỘNG]: Chuyển vai trò kiểm thử phân quyền.
+               [QUYỀN TRUY CẬP]: Công cụ kiểm thử toàn cục.
+               [KẾT QUẢ]: Đồng bộ phân quyền trên toàn trang. -->
+          <button type="button" class="sg-role-pill is-active" data-role-switch="guest" data-i18n="role_guest">Khách</button>
+          <button type="button" class="sg-role-pill" data-role-switch="member" data-i18n="role_member">Hội viên</button>
+          <button type="button" class="sg-role-pill" data-role-switch="senior" data-i18n="role_senior">Hội viên cấp cao</button>
+          <button type="button" class="sg-role-pill" data-role-switch="leader" data-i18n="role_leader">Hội trưởng</button>
+        </div>
+      </li>
+      <li class="nav-item mx-1">
+        <a class="nav-link" href="upload.html">
+          <span class="text-icon-slot">[Huy hiệu]</span>
+          <span class="d-none d-sm-inline" data-i18n="nav_upload_membership">Nộp Membership</span>
+        </a>
+      </li>
+      <li class="nav-item mx-1">
+        <!-- [HÀNH ĐỘNG]: Mở Modal Cài đặt 2 tầng.
+             [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+             [KẾT QUẢ]: Mở Tab 1 Cài đặt chung & Tab 2 Chỉnh sửa. -->
+        <button type="button" class="btn btn-sm btn-primary my-1" data-open-settings="true" data-i18n="nav_settings">Cài đặt</button>
+      </li>
+    </ul>
+  </nav>
+  <!-- ==================== [/KHU_VỰC: NAVBAR_AND_ROLE_SWITCHER] ==================== -->
+
+  <div id="wrapper">
+    <!-- ==================== [KHU_VỰC: SIDEBAR_NAVIGATION] ==================== -->
+    <ul class="sidebar navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" href="index.html">
+          <span class="text-icon-slot">[Nhà]</span>
+          <span data-i18n="nav_home">Trang chủ &amp; Live</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="single-channel.html">
+          <span class="text-icon-slot">[Suki]</span>
+          <span data-i18n="nav_profile">Hồ sơ Suki</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="categories.html">
+          <span class="text-icon-slot">[Kho]</span>
+          <span data-i18n="nav_categories">Kho 650+ Streams</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="video-page.html">
+          <span class="text-icon-slot">[LN]</span>
+          <span data-i18n="nav_novel">Light Novel</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="history-page.html">
+          <span class="text-icon-slot">[Đọc dở]</span>
+          <span data-i18n="nav_history">Lịch sử đọc</span>
+        </a>
+      </li>
+      <li class="nav-item active">
+        <a class="nav-link" href="channels.html">
+          <span class="text-icon-slot">[Hima]</span>
+          <span data-i18n="nav_channels">Thành viên &amp; Fanart</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="account.html">
+          <span class="text-icon-slot">[Tài khoản]</span>
+          <span data-i18n="nav_account">Tài khoản hội viên</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="upload.html">
+          <span class="text-icon-slot">[Huy hiệu]</span>
+          <span data-i18n="nav_upload_membership">Nộp Membership</span>
+        </a>
+      </li>
+      <li class="nav-item" data-requires-perm="canSubmitShard">
+        <a class="nav-link" href="upload-video.html">
+          <span class="text-icon-slot">[Soạn]</span>
+          <span data-i18n="nav_editorial">Soạn &amp; Mảnh ký ức</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="subscriptions.html">
+          <span class="text-icon-slot">[Duyệt]</span>
+          <span data-i18n="nav_subscriptions">Quản trị &amp; Theo dõi</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="settings.html">
+          <span class="text-icon-slot">[Cài đặt]</span>
+          <span data-i18n="nav_settings">Cài đặt</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="blank.html">
+          <span class="text-icon-slot">[Luật]</span>
+          <span data-i18n="nav_rules">Quy tắc &amp; Bản quyền</span>
+        </a>
+      </li>
+    </ul>
+    <!-- ==================== [/KHU_VỰC: SIDEBAR_NAVIGATION] ==================== -->
+
+    <div id="content-wrapper">
+      <!-- ==================== [KHU_VỰC: MEMBERS_AND_ARTISTS_DIRECTORY] ==================== -->
+      <div class="container-fluid pb-0">
+        <div class="video-block section-padding">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="main-title d-flex flex-wrap align-items-center justify-content-between mb-3" style="gap: 10px;">
+                <h1 class="h5 font-weight-bold mb-0">Danh bạ Thành viên Công hội &amp; Họa sĩ Fanart</h1>
+                <div class="d-flex flex-wrap" style="gap: 6px;">
+                  <!-- [HÀNH ĐỘNG]: Lọc danh bạ theo cấp bậc hoặc nhóm Họa sĩ Fanart.
+                       [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+                       [KẾT QUẢ]: Cập nhật danh sách thẻ thành viên bên dưới. -->
+                  <button type="button" class="sg-seg-btn is-active" data-dir-filter="all">Tất cả</button>
+                  <button type="button" class="sg-seg-btn" data-dir-filter="staff">Hội trưởng &amp; Cấp cao</button>
+                  <button type="button" class="sg-seg-btn" data-dir-filter="member">Hội viên</button>
+                  <button type="button" class="sg-seg-btn" data-dir-filter="artist">Họa sĩ Fanart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row" id="members-directory-grid"></div>
+        </div>
+
+        <hr>
+
+        <div class="video-block section-padding">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="main-title">
+                <h6>Tác phẩm Fanart Ghi Nguồn Tiêu Biểu</h6>
+              </div>
+            </div>
+          </div>
+          <div class="row" id="channels-fanart-grid"></div>
+        </div>
+      </div>
+      <!-- ==================== [/KHU_VỰC: MEMBERS_AND_ARTISTS_DIRECTORY] ==================== -->
+
+      <!-- ==================== [KHU_VỰC: FOOTER_AND_DISCLAIMER] ==================== -->
+      <footer class="sticky-footer">
+        <div class="container">
+          <div class="row no-gutters align-items-center">
+            <div class="col-lg-8 col-sm-12">
+              <p class="mb-1 font-weight-bold">Công hội Hoa Hướng Dương (Hima)</p>
+              <p class="mb-0 small" data-i18n="footer_disclaimer">Trang lưu trữ phi lợi nhuận của cộng đồng Hima. Bản quyền nhân vật, giọng nói, âm nhạc gốc thuộc về Suki Yukoshi và HOJO Studio.</p>
+            </div>
+            <div class="col-lg-4 col-sm-12 text-lg-right mt-2 mt-lg-0">
+              <a class="mr-2" href="https://www.youtube.com/@suki_hojo" target="_blank" rel="noopener noreferrer">YouTube</a>
+              <a class="mr-2" href="https://www.facebook.com/suki.hojo" target="_blank" rel="noopener noreferrer">Fanpage</a>
+              <a href="https://discord.gg/J8g8nujzEA" target="_blank" rel="noopener noreferrer">Discord</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <!-- ==================== [/KHU_VỰC: FOOTER_AND_DISCLAIMER] ==================== -->
+    </div>
+  </div>
+
+  <a class="scroll-to-top rounded" href="#page-top">[Lên đầu]</a>
+
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+  <script src="js/custom.js"></script>
+  <script src="js/sunflower-core.js"></script>
+
+  <!-- ==================== [MÔ_ĐUN: CHANNELS_DIRECTORY_CONTROLLER] ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const DIRECTORY_MEMBERS = [
+        { name: 'Hội Trưởng Hướng Dương', group: 'staff', roleText: 'Hội trưởng (Leader)', hasBadge: true, detail: 'Duyệt Membership 30 ngày & Quản trị Công hội' },
+        { name: 'Sử Gia Chính Sử', group: 'staff', roleText: 'Hội viên cấp cao (Senior)', hasBadge: true, detail: 'Biên tập Quyển I Light Novel (600+ Streams)' },
+        { name: 'Nắng Mai Hima', group: 'member', roleText: 'Hội viên (Member)', hasBadge: true, detail: 'Đóng góp Mảnh ký ức từ buổi Debut 19/05' },
+        { name: 'Hima Cánh Vàng', group: 'member', roleText: 'Hội viên (Member)', hasBadge: true, detail: 'Sưu tầm timestamp Freetalk & Karaoke' },
+        { name: 'Hima Minh Họa (@hima_art)', group: 'artist', roleText: 'Họa sĩ Fanart', hasBadge: true, detail: 'Tác giả tranh Chiến binh Ánh Nắng' },
+        { name: 'Nắng Nhỏ (@nang_sketch)', group: 'artist', roleText: 'Họa sĩ Fanart', hasBadge: false, detail: 'Tác giả tranh Su Kem ngày mưa' }
+      ];
+
+      let activeFilter = 'all';
+
+      function renderDirectory() {
+        const sg = window.SunflowerGuild;
+        const grid = document.getElementById('members-directory-grid');
+        grid.textContent = '';
+
+        DIRECTORY_MEMBERS.filter(function (m) {
+          return activeFilter === 'all' || m.group === activeFilter;
+        }).forEach(function (m) {
+          const col = document.createElement('div');
+          col.className = 'col-xl-3 col-sm-6 mb-3';
+          const card = document.createElement('div');
+          card.className = 'channels-card h-100';
+
+          const slot = document.createElement('div');
+          slot.className = 'media-text-slot mb-2';
+          const tag = document.createElement('span');
+          tag.className = 'media-text-slot__tag';
+          tag.textContent = '[AVATAR THÀNH VIÊN]';
+          const st = document.createElement('strong');
+          st.className = 'media-text-slot__title';
+          st.textContent = m.name;
+          slot.appendChild(tag);
+          slot.appendChild(st);
+
+          if (m.hasBadge) {
+            const b = document.createElement('span');
+            b.className = 'member-sunflower-badge mb-2';
+            b.setAttribute('data-badge-slot', 'youtube-membership');
+            b.textContent = '[HUY HIỆU HỘI VIÊN]';
+            card.appendChild(slot);
+            card.appendChild(b);
+          } else {
+            card.appendChild(slot);
+          }
+
+          const title = document.createElement('div');
+          title.className = 'channels-title';
+          const strong = document.createElement('strong');
+          strong.textContent = m.roleText;
+          title.appendChild(strong);
+
+          const view = document.createElement('div');
+          view.className = 'channels-view';
+          view.textContent = m.detail;
+
+          card.appendChild(title);
+          card.appendChild(view);
+          col.appendChild(card);
+          grid.appendChild(col);
+        });
+
+        const artGrid = document.getElementById('channels-fanart-grid');
+        artGrid.textContent = '';
+        sg.DATA.ARCHIVE.fanarts.forEach(function (art) {
+          const col = document.createElement('div');
+          col.className = 'col-xl-3 col-sm-6 mb-3';
+          const card = document.createElement('div');
+          card.className = 'video-card h-100';
+
+          const top = document.createElement('div');
+          top.className = 'video-card-image';
+          const slot = document.createElement('div');
+          slot.className = 'media-text-slot';
+          const tag = document.createElement('span');
+          tag.className = 'media-text-slot__tag';
+          tag.textContent = '[KHUNG FANART 4:5]';
+          const st = document.createElement('strong');
+          st.className = 'media-text-slot__title';
+          st.textContent = art.title;
+          slot.appendChild(tag);
+          slot.appendChild(st);
+          top.appendChild(slot);
+
+          const body = document.createElement('div');
+          body.className = 'video-card-body';
+          const h = document.createElement('div');
+          h.className = 'video-title';
+          const nameStrong = document.createElement('strong');
+          nameStrong.textContent = art.title;
+          h.appendChild(nameStrong);
+          const author = document.createElement('div');
+          author.className = 'video-view mb-2';
+          author.textContent = 'Nguồn tác giả: ' + art.artist;
+
+          body.appendChild(h);
+          body.appendChild(author);
+
+          if (sg.isSafeHttpUrl(art.artistUrl)) {
+            const link = document.createElement('a');
+            link.href = art.artistUrl;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.className = 'btn btn-outline-primary btn-sm';
+            link.textContent = 'Xem nguồn gốc';
+            body.appendChild(link);
+          }
+
+          card.appendChild(top);
+          card.appendChild(body);
+          col.appendChild(card);
+          artGrid.appendChild(col);
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        if (!window.SunflowerGuild) return;
+        renderDirectory();
+
+        document.querySelectorAll('[data-dir-filter]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeFilter = btn.getAttribute('data-dir-filter');
+            document.querySelectorAll('[data-dir-filter]').forEach(function (b) {
+              b.classList.toggle('is-active', b === btn);
+            });
+            renderDirectory();
+          });
+        });
+      });
+    })();
+  </script>
+  <!-- ==================== [/MÔ_ĐUN: CHANNELS_DIRECTORY_CONTROLLER] ==================== -->
+</body>
+</html>

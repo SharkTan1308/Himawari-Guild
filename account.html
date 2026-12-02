@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" data-story-mode="false" data-font-size="md">
+<!-- ==================== [KHU_VỰC: HEAD_META_VA_TAB_ICON] ==================== -->
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Bảng điều khiển tài khoản hội viên Công hội Hoa Hướng Dương">
+  <title>Tài khoản hội viên — Công hội Hoa Hướng Dương</title>
+
+  <!-- [ĐIỂM CHỜ TÍCH HỢP / HOOK]: TAB ICON (FAVICON)
+       Chừa trống theo quy chuẩn Text-First. Sau này gắn đường dẫn icon tại đây:
+       <link rel="icon" type="image/png" href="./assets/tab-icon.png"> -->
+
+  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/osahan.css" rel="stylesheet">
+  <link href="css/sunflower-theme.css" rel="stylesheet">
+</head>
+<!-- ==================== [/KHU_VỰC: HEAD_META_VA_TAB_ICON] ==================== -->
+
+<body id="page-top" data-page="account">
+  <!-- ==================== [KHU_VỰC: NAVBAR_AND_ROLE_SWITCHER] ==================== -->
+  <nav class="navbar navbar-expand navbar-light static-top osahan-nav sticky-top">
+    <!-- [HÀNH ĐỘNG]: Thu gọn/mở rộng thanh bên (.sidebar).
+         [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+         [KẾT QUẢ]: Đóng/mở cột điều hướng trái. -->
+    <button class="btn btn-link btn-sm order-1 order-sm-0" id="sidebarToggle" type="button">
+      <span class="text-icon-slot">[Menu]</span>
+    </button>
+
+    <!-- [HÀNH ĐỘNG]: Bấm 5 lần liên tiếp vào logo chữ để kích hoạt Easter Egg.
+         [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+         [KẾT QUẢ]: Bung ánh sáng vàng và lời chúc từ Su kem. -->
+    <button type="button" id="guild-logo-btn" class="logo-text-btn ml-2 mr-2" data-slot="guild-logo">
+      <span class="text-icon-slot" data-i18n="slot_logo_tag">[LOGO CÔNG HỘI]</span>
+      <span class="d-none d-md-inline" data-i18n="brand_title">Công hội Hoa Hướng Dương</span>
+    </button>
+
+    <ul class="navbar-nav ml-auto osahan-right-navbar">
+      <li class="nav-item d-none d-lg-flex align-items-center">
+        <div class="sg-role-bar" role="group" aria-label="Thanh chuyển vai trò kiểm thử">
+          <span class="small font-weight-bold mr-1" data-i18n="role_sim_label">Vai trò thử:</span>
+          <!-- [HÀNH ĐỘNG]: Chuyển vai trò kiểm thử trên thanh điều hướng.
+               [QUYỀN TRUY CẬP]: Công cụ kiểm thử toàn cục.
+               [KẾT QUẢ]: Khóa bảng điều khiển nếu là Khách; hiển thị dữ liệu cá nhân từ Hội viên trở lên. -->
+          <button type="button" class="sg-role-pill is-active" data-role-switch="guest" data-i18n="role_guest">Khách</button>
+          <button type="button" class="sg-role-pill" data-role-switch="member" data-i18n="role_member">Hội viên</button>
+          <button type="button" class="sg-role-pill" data-role-switch="senior" data-i18n="role_senior">Hội viên cấp cao</button>
+          <button type="button" class="sg-role-pill" data-role-switch="leader" data-i18n="role_leader">Hội trưởng</button>
+        </div>
+      </li>
+      <li class="nav-item mx-1">
+        <a class="nav-link" href="upload.html">
+          <span class="text-icon-slot">[Huy hiệu]</span>
+          <span class="d-none d-sm-inline" data-i18n="nav_upload_membership">Nộp Membership</span>
+        </a>
+      </li>
+      <li class="nav-item mx-1">
+        <!-- [HÀNH ĐỘNG]: Mở Modal Cài đặt 2 tầng.
+             [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+             [KẾT QUẢ]: Mở Tab 1 Cài đặt chung & Tab 2 Chỉnh sửa. -->
+        <button type="button" class="btn btn-sm btn-primary my-1" data-open-settings="true" data-i18n="nav_settings">Cài đặt</button>
+      </li>
+    </ul>
+  </nav>
+  <!-- ==================== [/KHU_VỰC: NAVBAR_AND_ROLE_SWITCHER] ==================== -->
+
+  <div id="wrapper">
+    <!-- ==================== [KHU_VỰC: SIDEBAR_NAVIGATION] ==================== -->
+    <ul class="sidebar navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" href="index.html">
+          <span class="text-icon-slot">[Nhà]</span>
+          <span data-i18n="nav_home">Trang chủ &amp; Live</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="single-channel.html">
+          <span class="text-icon-slot">[Suki]</span>
+          <span data-i18n="nav_profile">Hồ sơ Suki</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="categories.html">
+          <span class="text-icon-slot">[Kho]</span>
+          <span data-i18n="nav_categories">Kho 650+ Streams</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="video-page.html">
+          <span class="text-icon-slot">[LN]</span>
+          <span data-i18n="nav_novel">Light Novel</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="history-page.html">
+          <span class="text-icon-slot">[Đọc dở]</span>
+          <span data-i18n="nav_history">Lịch sử đọc</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="channels.html">
+          <span class="text-icon-slot">[Hima]</span>
+          <span data-i18n="nav_channels">Thành viên &amp; Fanart</span>
+        </a>
+      </li>
+      <li class="nav-item active">
+        <a class="nav-link" href="account.html">
+          <span class="text-icon-slot">[Tài khoản]</span>
+          <span data-i18n="nav_account">Tài khoản hội viên</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="upload.html">
+          <span class="text-icon-slot">[Huy hiệu]</span>
+          <span data-i18n="nav_upload_membership">Nộp Membership</span>
+        </a>
+      </li>
+      <li class="nav-item" data-requires-perm="canSubmitShard">
+        <a class="nav-link" href="upload-video.html">
+          <span class="text-icon-slot">[Soạn]</span>
+          <span data-i18n="nav_editorial">Soạn &amp; Mảnh ký ức</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="subscriptions.html">
+          <span class="text-icon-slot">[Duyệt]</span>
+          <span data-i18n="nav_subscriptions">Quản trị &amp; Theo dõi</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="settings.html">
+          <span class="text-icon-slot">[Cài đặt]</span>
+          <span data-i18n="nav_settings">Cài đặt</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="blank.html">
+          <span class="text-icon-slot">[Luật]</span>
+          <span data-i18n="nav_rules">Quy tắc &amp; Bản quyền</span>
+        </a>
+      </li>
+    </ul>
+    <!-- ==================== [/KHU_VỰC: SIDEBAR_NAVIGATION] ==================== -->
+
+    <div id="content-wrapper">
+      <!-- ==================== [KHU_VỰC: ACCOUNT_DASHBOARD] ==================== -->
+      <div class="container-fluid pb-0">
+        <div id="account-guest-lock" class="sg-lock-notice mb-4" hidden>
+          <h1 class="h5 font-weight-bold">[CHƯA ĐĂNG NHẬP TÀI KHOẢN HỘI VIÊN]</h1>
+          <p class="mb-2">Bạn đang ở chế độ Khách. Hãy chọn vai trò kiểm thử (<strong>Hội viên</strong> trở lên) trên thanh điều hướng hoặc đăng nhập để xem bảng điều khiển cá nhân.</p>
+          <a href="login.html" class="btn btn-primary btn-sm">Đi tới trang Đăng nhập</a>
+        </div>
+
+        <div id="account-dashboard-panel" hidden>
+          <div class="box mb-3 d-flex flex-wrap align-items-center justify-content-between" style="gap: 10px;">
+            <div class="d-flex align-items-center" style="gap: 12px;">
+              <div class="media-text-slot mb-0" style="width: 96px; min-height: 70px;" data-media-slot="member-avatar">
+                <span class="media-text-slot__tag">[AVATAR]</span>
+              </div>
+              <div>
+                <div class="d-flex flex-wrap align-items-center" style="gap: 8px;">
+                  <h1 class="h5 font-weight-bold mb-0" id="acc-display-name">Hima Hướng Dương</h1>
+                  <span class="member-sunflower-badge" id="acc-membership-badge" data-badge-slot="youtube-membership">[HUY HIỆU HỘI VIÊN]</span>
+                </div>
+                <small id="acc-role-label">Cấp bậc: Hội viên</small>
+              </div>
+            </div>
+            <div class="d-flex flex-wrap" style="gap: 6px;">
+              <a href="upload.html" class="btn btn-primary btn-sm">Gia hạn Membership 30 ngày</a>
+              <a href="settings.html" class="btn btn-outline-primary btn-sm">Mở Tab Chỉnh sửa</a>
+            </div>
+          </div>
+
+          <!-- 4 thẻ thống kê tương phản cao (không dùng text-white trên nền vàng) -->
+          <div class="row">
+            <div class="col-xl-3 col-sm-6 mb-3">
+              <div class="sg-hero-panel h-100 mb-0">
+                <span class="text-icon-slot mb-1">[MEMBERSHIP]</span>
+                <div class="h4 font-weight-bold mb-1" id="kpi-days-left">0 ngày</div>
+                <small>Thời hạn còn lại chu kỳ 30 ngày</small>
+              </div>
+            </div>
+            <div class="col-xl-3 col-sm-6 mb-3">
+              <div class="sg-hero-panel h-100 mb-0">
+                <span class="text-icon-slot mb-1">[MẢNH KÝ ỨC]</span>
+                <div class="h4 font-weight-bold mb-1" id="kpi-shards-count">0</div>
+                <small>Mảnh ký ức đã ghi nhận</small>
+              </div>
+            </div>
+            <div class="col-xl-3 col-sm-6 mb-3">
+              <div class="sg-hero-panel h-100 mb-0">
+                <span class="text-icon-slot mb-1">[BÌNH LUẬN]</span>
+                <div class="h4 font-weight-bold mb-1" id="kpi-comments-count">0</div>
+                <small>Bình luận trong Light Novel</small>
+              </div>
+            </div>
+            <div class="col-xl-3 col-sm-6 mb-3">
+              <div class="sg-hero-panel h-100 mb-0">
+                <span class="text-icon-slot mb-1">[ĐỌC DỞ]</span>
+                <div class="h4 font-weight-bold mb-1" id="kpi-progress-count">0</div>
+                <small>Chương truyện đã lưu vị trí</small>
+              </div>
+            </div>
+          </div>
+
+          <hr>
+
+          <div class="video-block section-padding">
+            <div class="row">
+              <div class="col-md-12">
+                <div class="main-title d-flex align-items-center justify-content-between">
+                  <h6>Mảnh Ký Ức Đã Gửi Gần Đây</h6>
+                  <a href="upload-video.html" class="btn btn-outline-primary btn-sm">Gửi thêm Mảnh ký ức</a>
+                </div>
+              </div>
+            </div>
+            <div class="row" id="account-shards-grid"></div>
+          </div>
+
+          <hr class="mt-0">
+
+          <div class="video-block section-padding">
+            <div class="row">
+              <div class="col-md-12">
+                <div class="main-title">
+                  <h6>Bình Luận Gần Đây Của Cộng Đồng</h6>
+                </div>
+              </div>
+            </div>
+            <div class="row" id="account-comments-grid"></div>
+          </div>
+        </div>
+      </div>
+      <!-- ==================== [/KHU_VỰC: ACCOUNT_DASHBOARD] ==================== -->
+
+      <!-- ==================== [KHU_VỰC: FOOTER_AND_DISCLAIMER] ==================== -->
+      <footer class="sticky-footer">
+        <div class="container">
+          <div class="row no-gutters align-items-center">
+            <div class="col-lg-8 col-sm-12">
+              <p class="mb-1 font-weight-bold">Công hội Hoa Hướng Dương (Hima)</p>
+              <p class="mb-0 small" data-i18n="footer_disclaimer">Trang lưu trữ phi lợi nhuận của cộng đồng Hima. Bản quyền nhân vật, giọng nói, âm nhạc gốc thuộc về Suki Yukoshi và HOJO Studio.</p>
+            </div>
+            <div class="col-lg-4 col-sm-12 text-lg-right mt-2 mt-lg-0">
+              <a class="mr-2" href="https://www.youtube.com/@suki_hojo" target="_blank" rel="noopener noreferrer">YouTube</a>
+              <a class="mr-2" href="https://www.facebook.com/suki.hojo" target="_blank" rel="noopener noreferrer">Fanpage</a>
+              <a href="https://discord.gg/J8g8nujzEA" target="_blank" rel="noopener noreferrer">Discord</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <!-- ==================== [/KHU_VỰC: FOOTER_AND_DISCLAIMER] ==================== -->
+    </div>
+  </div>
+
+  <a class="scroll-to-top rounded" href="#page-top">[Lên đầu]</a>
+
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+  <script src="js/custom.js"></script>
+  <script src="js/sunflower-core.js"></script>
+
+  <!-- ==================== [MÔ_ĐUN: ACCOUNT_PAGE_CONTROLLER] ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      function renderAccountDashboard() {
+        const sg = window.SunflowerGuild;
+        if (!sg) return;
+
+        const isGuest = sg.state.currentRole === 'guest';
+        document.getElementById('account-guest-lock').hidden = !isGuest;
+        document.getElementById('account-dashboard-panel').hidden = isGuest;
+        if (isGuest) return;
+
+        document.getElementById('acc-display-name').textContent = sg.state.currentUser.displayName;
+        document.getElementById('acc-role-label').textContent = 'Cấp bậc: ' + sg.t('role_' + sg.state.currentRole);
+        document.getElementById('acc-membership-badge').hidden = !sg.state.currentUser.hasVerifiedMembership;
+
+        const expMs = Date.parse(sg.state.currentUser.membershipExpiresAt);
+        const daysLeft = Math.max(0, Math.ceil((expMs - Date.now()) / (24 * 3600 * 1000)));
+        document.getElementById('kpi-days-left').textContent = daysLeft + ' ngày';
+        document.getElementById('kpi-shards-count').textContent = String(sg.state.shards.length);
+        document.getElementById('kpi-comments-count').textContent = String(sg.state.comments.length);
+        document.getElementById('kpi-progress-count').textContent = String(Object.keys(sg.state.readingProgress).length);
+
+        const shardsGrid = document.getElementById('account-shards-grid');
+        shardsGrid.textContent = '';
+        sg.state.shards.slice(0, 4).forEach(function (sh) {
+          const col = document.createElement('div');
+          col.className = 'col-xl-3 col-sm-6 mb-3';
+          const card = document.createElement('div');
+          card.className = 'video-card h-100';
+
+          const body = document.createElement('div');
+          body.className = 'video-card-body';
+          const tag = document.createElement('span');
+          tag.className = 'text-icon-slot mb-2';
+          tag.textContent = sh.status.toUpperCase() + ' • ' + sh.timestamp;
+          const title = document.createElement('div');
+          title.className = 'video-title';
+          const strong = document.createElement('strong');
+          strong.textContent = sh.note;
+          title.appendChild(strong);
+          const meta = document.createElement('div');
+          meta.className = 'video-view';
+          meta.textContent = 'Người gửi: ' + sh.authorName + ' • ' + sh.createdAt;
+
+          body.appendChild(tag);
+          body.appendChild(title);
+          body.appendChild(meta);
+          card.appendChild(body);
+          col.appendChild(card);
+          shardsGrid.appendChild(col);
+        });
+
+        const cmtGrid = document.getElementById('account-comments-grid');
+        cmtGrid.textContent = '';
+        sg.state.comments.slice(-4).reverse().forEach(function (c) {
+          const col = document.createElement('div');
+          col.className = 'col-xl-3 col-sm-6 mb-3';
+          const card = document.createElement('div');
+          card.className = 'channels-card text-left h-100';
+
+          const author = document.createElement('strong');
+          author.className = 'd-block mb-1';
+          author.textContent = c.authorName;
+          const p = document.createElement('p');
+          p.className = 'small mb-2';
+          p.textContent = c.content;
+          const link = document.createElement('a');
+          link.href = 'video-page.html?chapter=' + encodeURIComponent(c.chapterId);
+          link.className = 'small font-weight-bold';
+          link.textContent = 'Xem tại chương truyện';
+
+          card.appendChild(author);
+          card.appendChild(p);
+          card.appendChild(link);
+          col.appendChild(card);
+          cmtGrid.appendChild(col);
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        renderAccountDashboard();
+        document.addEventListener('sunflower:roleChanged', renderAccountDashboard);
+        document.addEventListener('sunflower:settingsChanged', renderAccountDashboard);
+      });
+    })();
+  </script>
+  <!-- ==================== [/MÔ_ĐUN: ACCOUNT_PAGE_CONTROLLER] ==================== -->
+</body>
+</html>

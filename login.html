@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" data-story-mode="false" data-font-size="md">
+<!-- ==================== [KHU_VỰC: HEAD_META_VA_TAB_ICON] ==================== -->
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Đăng nhập tài khoản Công hội Hoa Hướng Dương">
+  <title>Đăng nhập — Công hội Hoa Hướng Dương</title>
+
+  <!-- [ĐIỂM CHỜ TÍCH HỢP / HOOK]: TAB ICON (FAVICON)
+       Chừa trống theo quy chuẩn Text-First. Sau này gắn đường dẫn icon tại đây:
+       <link rel="icon" type="image/png" href="./assets/tab-icon.png"> -->
+
+  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/osahan.css" rel="stylesheet">
+  <link href="css/sunflower-theme.css" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/owl-carousel/owl.carousel.css">
+  <link rel="stylesheet" href="vendor/owl-carousel/owl.theme.css">
+</head>
+<!-- ==================== [/KHU_VỰC: HEAD_META_VA_TAB_ICON] ==================== -->
+
+<body class="login-main-body" data-page="login">
+  <!-- ==================== [KHU_VỰC: AUTH_LOGIN_PORTAL] ==================== -->
+  <section class="login-main-wrapper">
+    <div class="container-fluid pl-0 pr-0">
+      <div class="row no-gutters">
+        <div class="col-md-5 p-4 p-md-5 bg-white full-height d-flex flex-column justify-content-center">
+          <div class="login-main-left w-100">
+            <div class="d-flex align-items-center justify-content-between mb-4">
+              <a href="index.html" class="small font-weight-bold">[Về Trang chủ]</a>
+              <!-- [HÀNH ĐỘNG]: Mở Modal Cài đặt 2 tầng ngay tại màn hình đăng nhập.
+                   [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+                   [KẾT QUẢ]: Đổi Theme Light/Dark hoặc Ngôn ngữ tức thì. -->
+              <button type="button" class="btn btn-sm btn-outline-primary" data-open-settings="true" data-i18n="nav_settings">Cài đặt</button>
+            </div>
+
+            <div class="text-center mb-4 pt-2">
+              <!-- [HÀNH ĐỘNG]: Bấm 5 lần liên tiếp vào logo chữ để kích hoạt Easter Egg.
+                   [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+                   [KẾT QUẢ]: Bung ánh sáng vàng và lời chúc từ Su kem. -->
+              <button type="button" id="guild-logo-btn" class="logo-text-btn mb-3" data-slot="guild-logo">
+                <span class="text-icon-slot" data-i18n="slot_logo_tag">[LOGO CÔNG HỘI]</span>
+                <span data-i18n="brand_title">Công hội Hoa Hướng Dương</span>
+              </button>
+              <h1 class="h5 font-weight-bold mb-2">Chào mừng Hima trở lại</h1>
+              <p class="small">Đăng nhập để mở bình luận, đóng góp Mảnh ký ức, xác thực YouTube Membership và truy cập Tab Chỉnh sửa.</p>
+            </div>
+
+            <!-- [ĐIỂM CHỜ TÍCH HỢP / HOOK]: SUPABASE AUTH SIGN-IN
+                 Khi đấu nối backend thật, thay xử lý mô phỏng bằng supabase.auth.signInWithPassword()
+                 hoặc supabase.auth.signInWithOAuth({ provider: 'discord' }). -->
+            <form id="guild-login-form">
+              <div class="form-group">
+                <label for="login-email">Email hoặc Tài khoản Discord</label>
+                <input type="text" id="login-email" class="form-control" required placeholder="hima@example.com">
+              </div>
+              <div class="form-group">
+                <label for="login-password">Mật khẩu</label>
+                <input type="password" id="login-password" class="form-control" required placeholder="Nhập mật khẩu">
+              </div>
+              <div class="mt-4">
+                <!-- [HÀNH ĐỘNG]: Gọi handleLoginDemo(event) mô phỏng đăng nhập lên vai trò Hội viên.
+                     [QUYỀN TRUY CẬP]: Khách (guest).
+                     [KẾT QUẢ]: Đặt vai trò hiện tại thành 'member' trong localStorage và chuyển về account.html. -->
+                <button type="submit" class="btn btn-primary btn-block btn-lg">Đăng nhập Hội viên</button>
+              </div>
+            </form>
+
+            <div class="text-center mt-4">
+              <p class="small mb-1"><a href="forgot-password.html">Quên mật khẩu?</a></p>
+              <p class="small mb-0">Chưa có tài khoản? <a href="register.html">Đăng ký tham gia Công hội</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-7 d-flex align-items-center justify-content-center p-4">
+          <div class="login-main-right bg-white p-4 p-md-5 w-100">
+            <div class="owl-carousel owl-carousel-login">
+              <div class="item">
+                <div class="carousel-login-card text-center">
+                  <div class="media-text-slot mb-3" data-media-slot="auth-slide-1">
+                    <span class="media-text-slot__tag">[MINH HỌA LORE PRETTY CURE]</span>
+                    <strong class="media-text-slot__title">Suki Yukoshi — Chiến binh Ánh Nắng</strong>
+                  </div>
+                  <h5 class="mb-2">Kho Tàng Ký Ức 600+ Streams</h5>
+                  <p class="mb-0 small">Hệ thống hóa mọi câu chuyện Chính sử (Canon) và suy luận Dã sử (Fanon) kèm mốc thời gian YouTube.</p>
+                </div>
+              </div>
+              <div class="item">
+                <div class="carousel-login-card text-center">
+                  <div class="media-text-slot mb-3" data-media-slot="auth-slide-2">
+                    <span class="media-text-slot__tag">[HUY HIỆU MEMBERSHIP]</span>
+                    <strong class="media-text-slot__title">Hoa Hướng Dương Vàng Kim Lướt Sáng</strong>
+                  </div>
+                  <h5 class="mb-2">Xác Thực Chu Kỳ 30 Ngày</h5>
+                  <p class="mb-0 small">Tải ảnh minh chứng gói YouTube Membership để sở hữu huy hiệu rực rỡ cạnh tên khi bình luận.</p>
+                </div>
+              </div>
+              <div class="item">
+                <div class="carousel-login-card text-center">
+                  <div class="media-text-slot mb-3" data-media-slot="auth-slide-3">
+                    <span class="media-text-slot__tag">[STORY MODE]</span>
+                    <strong class="media-text-slot__title">Không Gian Đọc Huyền Bí</strong>
+                  </div>
+                  <h5 class="mb-2">Trải Nghiệm Light Novel Tùy Biến</h5>
+                  <p class="mb-0 small">Tự động lưu vị trí đọc dở, đổi cỡ chữ, hỗ trợ song ngữ Việt–Anh và Dark Mode xanh than dịu mắt.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== [/KHU_VỰC: AUTH_LOGIN_PORTAL] ==================== -->
+
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+  <script src="vendor/owl-carousel/owl.carousel.js"></script>
+  <script src="js/custom.js"></script>
+  <script src="js/sunflower-core.js"></script>
+
+  <!-- ==================== [MÔ_ĐUN: AUTH_LOGIN_CONTROLLER] ==================== -->
+  <script>
+    (function () {
+  'use strict';
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const sg = window.SunflowerGuild;
+    if (!sg) return;
+
+    document.getElementById('guild-login-form').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      if (!email || !password) return;
+
+      // [ĐIỂM CHỜ TÍCH HỢP / HOOK]: SUPABASE AUTH SIGN-IN
+      // Khi nối Supabase thật: gọi supabase.auth.signInWithPassword({ email, password })
+      // rồi gọi public.get_my_guild_session() truyền kết quả thật vào sg.setAuthSessionHook(...).
+      sg.showToast('Chưa đấu nối Supabase Auth URL/Anon Key — vui lòng gắn [HOOK] xác thực để đăng nhập thật.');
+    });
+  });
+})();
+  </script>
+  <!-- ==================== [/MÔ_ĐUN: AUTH_LOGIN_CONTROLLER] ==================== -->
+</body>
+</html>

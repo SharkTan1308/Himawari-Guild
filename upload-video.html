@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" data-story-mode="false" data-font-size="md">
+<!-- ==================== [KHU_VỰC: HEAD_META_VA_TAB_ICON] ==================== -->
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Xưởng biên tập chương Light Novel và gửi Mảnh ký ức từ stream Suki Yukoshi">
+  <title>Xưởng Biên tập &amp; Mảnh ký ức — Công hội Hoa Hướng Dương</title>
+
+  <!-- [ĐIỂM CHỜ TÍCH HỢP / HOOK]: TAB ICON (FAVICON)
+       Chừa trống theo quy chuẩn Text-First. Sau này gắn đường dẫn icon tại đây:
+       <link rel="icon" type="image/png" href="./assets/tab-icon.png"> -->
+
+  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/osahan.css" rel="stylesheet">
+  <link href="css/sunflower-theme.css" rel="stylesheet">
+</head>
+<!-- ==================== [/KHU_VỰC: HEAD_META_VA_TAB_ICON] ==================== -->
+
+<body id="page-top" data-page="editorial">
+  <!-- ==================== [KHU_VỰC: NAVBAR_AND_ROLE_SWITCHER] ==================== -->
+  <nav class="navbar navbar-expand navbar-light static-top osahan-nav sticky-top">
+    <!-- [HÀNH ĐỘNG]: Thu gọn/mở rộng sidebar bên trái.
+         [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+         [KẾT QUẢ]: Mở rộng vùng soạn thảo văn bản. -->
+    <button class="btn btn-link btn-sm order-1 order-sm-0" id="sidebarToggle" type="button">
+      <span class="text-icon-slot">[Menu]</span>
+    </button>
+
+    <!-- [HÀNH ĐỘNG]: Bấm 5 lần liên tiếp vào logo chữ để kích hoạt Easter Egg.
+         [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+         [KẾT QUẢ]: Bung hạt sáng và lời chúc từ Su kem. -->
+    <button type="button" id="guild-logo-btn" class="logo-text-btn ml-2 mr-2" data-slot="guild-logo">
+      <span class="text-icon-slot" data-i18n="slot_logo_tag">[LOGO CÔNG HỘI]</span>
+      <span class="d-none d-md-inline" data-i18n="brand_title">Công hội Hoa Hướng Dương</span>
+    </button>
+
+    <ul class="navbar-nav ml-auto osahan-right-navbar">
+      <li class="nav-item d-none d-lg-flex align-items-center">
+        <div class="sg-role-bar" role="group" aria-label="Thanh chuyển vai trò kiểm thử">
+          <span class="small font-weight-bold mr-1" data-i18n="role_sim_label">Vai trò thử:</span>
+          <!-- [HÀNH ĐỘNG]: Đổi vai trò giả lập để kiểm thử 3 tầng quyền tại trang này:
+               Khách (khóa), Hội viên (chỉ gửi Mảnh ký ức), Cấp cao/Hội trưởng (đủ Xưởng biên tập).
+               [QUYỀN TRUY CẬP]: Công cụ kiểm thử toàn cục.
+               [KẾT QUẢ]: Ẩn/hiện ngay khung soạn thảo chương và biểu mẫu Mảnh ký ức. -->
+          <button type="button" class="sg-role-pill is-active" data-role-switch="guest" data-i18n="role_guest">Khách</button>
+          <button type="button" class="sg-role-pill" data-role-switch="member" data-i18n="role_member">Hội viên</button>
+          <button type="button" class="sg-role-pill" data-role-switch="senior" data-i18n="role_senior">Hội viên cấp cao</button>
+          <button type="button" class="sg-role-pill" data-role-switch="leader" data-i18n="role_leader">Hội trưởng</button>
+        </div>
+      </li>
+      <li class="nav-item mx-1">
+        <a class="nav-link" href="upload.html">
+          <span class="text-icon-slot">[Huy hiệu]</span>
+          <span class="d-none d-sm-inline" data-i18n="nav_upload_membership">Nộp Membership</span>
+        </a>
+      </li>
+      <li class="nav-item mx-1">
+        <!-- [HÀNH ĐỘNG]: Mở Modal Cài đặt 2 tầng.
+             [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+             [KẾT QUẢ]: Chỉnh Dark Mode, cỡ chữ hoặc ngôn ngữ khi đang biên tập. -->
+        <button type="button" class="btn btn-sm btn-primary my-1" data-open-settings="true" data-i18n="nav_settings">Cài đặt</button>
+      </li>
+    </ul>
+  </nav>
+  <!-- ==================== [/KHU_VỰC: NAVBAR_AND_ROLE_SWITCHER] ==================== -->
+
+  <div id="wrapper">
+    <!-- ==================== [KHU_VỰC: SIDEBAR_NAVIGATION] ==================== -->
+    <ul class="sidebar navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" href="index.html">
+          <span class="text-icon-slot">[Nhà]</span>
+          <span data-i18n="nav_home">Trang chủ &amp; Live</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="single-channel.html">
+          <span class="text-icon-slot">[Suki]</span>
+          <span data-i18n="nav_profile">Hồ sơ Suki</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="categories.html">
+          <span class="text-icon-slot">[Kho]</span>
+          <span data-i18n="nav_categories">Kho 650+ Streams</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="video-page.html">
+          <span class="text-icon-slot">[LN]</span>
+          <span data-i18n="nav_novel">Light Novel</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="history-page.html">
+          <span class="text-icon-slot">[Đọc dở]</span>
+          <span data-i18n="nav_history">Lịch sử đọc</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="channels.html">
+          <span class="text-icon-slot">[Hima]</span>
+          <span data-i18n="nav_channels">Thành viên &amp; Fanart</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="upload.html">
+          <span class="text-icon-slot">[Huy hiệu]</span>
+          <span data-i18n="nav_upload_membership">Nộp Membership</span>
+        </a>
+      </li>
+      <li class="nav-item active" data-requires-perm="canSubmitShard">
+        <a class="nav-link" href="upload-video.html">
+          <span class="text-icon-slot">[Soạn]</span>
+          <span data-i18n="nav_editorial">Soạn &amp; Mảnh ký ức</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="subscriptions.html">
+          <span class="text-icon-slot">[Duyệt]</span>
+          <span data-i18n="nav_subscriptions">Quản trị &amp; Theo dõi</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="settings.html">
+          <span class="text-icon-slot">[Cài đặt]</span>
+          <span data-i18n="nav_settings">Cài đặt</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="blank.html">
+          <span class="text-icon-slot">[Luật]</span>
+          <span data-i18n="nav_rules">Quy tắc &amp; Bản quyền</span>
+        </a>
+      </li>
+    </ul>
+    <!-- ==================== [/KHU_VỰC: SIDEBAR_NAVIGATION] ==================== -->
+
+    <div id="content-wrapper">
+      <!-- ==================== [KHU_VỰC: EDITORIAL_STUDIO] ==================== -->
+      <div class="container-fluid upload-details">
+        <div id="editorial-guest-lock" class="sg-lock-notice" hidden>
+          <h1 class="h5 font-weight-bold">[KHÓA QUYỀN TRUY CẬP]</h1>
+          <p class="mb-2">Khách không thể gửi Mảnh ký ức hoặc biên tập chương truyện. Chuyển sang vai trò <strong>Hội viên</strong> (nộp Mảnh ký ức) hoặc <strong>Hội viên cấp cao / Hội trưởng</strong> (soạn &amp; xuất bản chương).</p>
+          <a href="login.html" class="btn btn-primary btn-sm">Đi tới trang Đăng nhập</a>
+        </div>
+
+        <!-- Khối 1: Xưởng biên tập chương mới (Chỉ Senior & Leader) -->
+        <div id="senior-composer-section" class="box mb-4" hidden>
+          <div class="row align-items-center mb-3">
+            <div class="col-lg-3">
+              <div class="imgplace d-flex flex-column align-items-center justify-content-center p-2 text-center">
+                <span class="text-icon-slot mb-1">[BÌA CHƯƠNG MỚI]</span>
+                <small id="composer-status-label">Chế độ biên tập: Sẵn sàng</small>
+              </div>
+            </div>
+            <div class="col-lg-9">
+              <h1 class="h5 font-weight-bold mb-1">Xưởng Biên tập Chương Light Novel (Hội viên cấp cao &amp; Hội trưởng)</h1>
+              <p class="small mb-2">Mỗi dòng nội dung được phân tích an toàn XSS bằng <code>textContent</code>, hỗ trợ gắn nhãn <strong>Chính sử (Canon)</strong> / <strong>Dã sử (Fanon)</strong> và trích dẫn nguồn stream.</p>
+              <div class="osahan-progress">
+                <div class="progress">
+                  <div class="progress-bar" id="composer-word-progress" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form id="editorial-chapter-form" class="osahan-form">
+            <div class="row">
+              <div class="col-lg-8">
+                <div class="form-group">
+                  <label for="ed-title">Tiêu đề chương Light Novel</label>
+                  <input type="text" id="ed-title" class="form-control" required placeholder="Chương 3: Đóa Hướng Dương Dưới Cơn Mưa Rào">
+                </div>
+              </div>
+              <div class="col-lg-4">
+                <div class="form-group">
+                  <label for="ed-class">Phân loại nội dung</label>
+                  <select id="ed-class" class="custom-select">
+                    <option value="canon">Chính sử (Canon từ lời kể trên stream)</option>
+                    <option value="fanon">Dã sử (Suy luận của công hội)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-lg-6">
+                <div class="form-group">
+                  <label for="ed-stream-label">Nhãn Stream &amp; Mốc thời gian trích dẫn</label>
+                  <input type="text" id="ed-stream-label" class="form-control" placeholder="Freetalk Cuối Tuần • 01:12:45">
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="form-group">
+                  <label for="ed-stream-url">Link YouTube nguồn</label>
+                  <input type="url" id="ed-stream-url" class="form-control" placeholder="https://www.youtube.com/@suki_hojo">
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-2 d-flex flex-wrap" style="gap: 6px;">
+              <!-- [HÀNH ĐỘNG]: Chèn cú pháp định dạng Markdown / Thuật ngữ an toàn vào ô soạn thảo.
+                   [QUYỀN TRUY CẬP]: Chỉ senior và leader.
+                   [KẾT QUẢ]: Cập nhật văn bản và làm mới khung xem trước tức thì. -->
+              <button type="button" class="btn btn-outline-primary btn-sm" data-md-tool="bold">[In đậm **]</button>
+              <button type="button" class="btn btn-outline-primary btn-sm" data-md-tool="italic">[In nghiêng *]</button>
+              <button type="button" class="btn btn-outline-primary btn-sm" data-md-tool="quote">[Trích dẫn &gt;]</button>
+              <button type="button" class="btn btn-outline-primary btn-sm" data-md-tool="term">[Gắn Thuật Ngữ Tooltip]</button>
+            </div>
+
+            <div class="form-group">
+              <label for="ed-body">Nội dung chương (Mỗi dòng là một đoạn văn)</label>
+              <textarea id="ed-body" class="form-control" rows="6" required placeholder="Nhập nội dung chương truyện hoặc nạp từ Mảnh ký ức..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Thẻ thuật ngữ &amp; Chủ đề đính kèm (ID duy nhất đã sửa lỗi template)</label>
+              <div class="row category-checkbox">
+                <div class="col-md-4">
+                  <div class="custom-control custom-checkbox">
+                    <input type="checkbox" class="custom-control-input" id="termCheck_pretty_cure" value="pretty_cure">
+                    <label class="custom-control-label" for="termCheck_pretty_cure">Chiến binh Pretty Cure</label>
+                  </div>
+                  <div class="custom-control custom-checkbox">
+                    <input type="checkbox" class="custom-control-input" id="termCheck_hima" value="hima" checked>
+                    <label class="custom-control-label" for="termCheck_hima">Cộng đồng Hima</label>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="custom-control custom-checkbox">
+                    <input type="checkbox" class="custom-control-input" id="termCheck_su_kem" value="su_kem">
+                    <label class="custom-control-label" for="termCheck_su_kem">Biệt danh Su Kem</label>
+                  </div>
+                  <div class="custom-control custom-checkbox">
+                    <input type="checkbox" class="custom-control-input" id="tagCheck_freetalk" value="freetalk">
+                    <label class="custom-control-label" for="tagCheck_freetalk">Nguồn Freetalk</label>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="custom-control custom-checkbox">
+                    <input type="checkbox" class="custom-control-input" id="tagCheck_karaoke" value="karaoke">
+                    <label class="custom-control-label" for="tagCheck_karaoke">Nguồn Karaoke</label>
+                  </div>
+                  <div class="custom-control custom-checkbox">
+                    <input type="checkbox" class="custom-control-input" id="tagCheck_game" value="game">
+                    <label class="custom-control-label" for="tagCheck_game">Nguồn Chơi Game</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Xem trước trực tiếp (Lọc an toàn XSS)</label>
+              <div id="ed-live-preview" class="sg-preview-box"></div>
+            </div>
+
+            <!-- [HÀNH ĐỘNG]: Gọi handlePublishChapter(event) xuất bản chương mới.
+                 [QUYỀN TRUY CẬP]: Chỉ senior và leader (bắt buộc kèm Supabase RLS khi lên server).
+                 [KẾT QUẢ]: Lưu chương mới vào localStorage và mở ngay tại video-page.html. -->
+            <button type="submit" id="publish-chapter-btn" class="btn btn-primary">Xuất bản Chương Mới</button>
+          </form>
+        </div>
+
+        <!-- Khối 2: Cổng Nộp Mảnh ký ức (Mở cho Member trở lên) -->
+        <div id="member-shard-section" class="box" hidden>
+          <h2 class="h5 font-weight-bold mb-1">Nộp "Mảnh ký ức" từ Stream (Dành cho Hội viên trở lên)</h2>
+          <p class="small mb-3">Đóng góp link stream YouTube + mốc thời gian + ghi chú thô để Hội viên cấp cao kiểm duyệt và chuyển thể thành chương Light Novel.</p>
+
+          <form id="page-shard-form" class="osahan-form">
+            <div class="row">
+              <div class="col-md-8">
+                <div class="form-group">
+                  <label for="pg-shard-url">Link YouTube Stream (youtube.com hoặc youtu.be)</label>
+                  <input type="url" id="pg-shard-url" class="form-control" required placeholder="https://www.youtube.com/@suki_hojo">
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label for="pg-shard-time">Mốc thời gian (Timestamp)</label>
+                  <input type="text" id="pg-shard-time" class="form-control" required placeholder="00:45:12">
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="pg-shard-note">Ghi chú thô về câu chuyện / lời kể của Suki</label>
+              <textarea id="pg-shard-note" class="form-control" rows="3" maxlength="800" required placeholder="Mô tả chi tiết tình tiết xuất hiện tại mốc thời gian này..."></textarea>
+            </div>
+            <!-- [HÀNH ĐỘNG]: Gọi handlePageShardSubmit(event) lưu Mảnh ký ức vào hàng chờ.
+                 [QUYỀN TRUY CẬP]: Từ member trở lên.
+                 [KẾT QUẢ]: Đẩy Mảnh ký ức mới vào localStorage để Senior/Leader duyệt tại subscriptions.html. -->
+            <button type="submit" id="pg-submit-shard-btn" class="btn btn-outline-primary">Gửi Mảnh ký ức vào hàng chờ</button>
+          </form>
+        </div>
+      </div>
+      <!-- ==================== [/KHU_VỰC: EDITORIAL_STUDIO] ==================== -->
+
+      <!-- ==================== [KHU_VỰC: FOOTER_AND_DISCLAIMER] ==================== -->
+      <footer class="sticky-footer">
+        <div class="container">
+          <div class="row no-gutters align-items-center">
+            <div class="col-lg-8 col-sm-12">
+              <p class="mb-1 font-weight-bold">Công hội Hoa Hướng Dương (Hima)</p>
+              <p class="mb-0 small" data-i18n="footer_disclaimer">Trang lưu trữ phi lợi nhuận của cộng đồng Hima. Bản quyền nhân vật, giọng nói, âm nhạc gốc thuộc về Suki Yukoshi và HOJO Studio.</p>
+            </div>
+            <div class="col-lg-4 col-sm-12 text-lg-right mt-2 mt-lg-0">
+              <a class="mr-2" href="https://www.youtube.com/@suki_hojo" target="_blank" rel="noopener noreferrer">YouTube</a>
+              <a class="mr-2" href="https://www.facebook.com/suki.hojo" target="_blank" rel="noopener noreferrer">Fanpage</a>
+              <a href="https://discord.gg/J8g8nujzEA" target="_blank" rel="noopener noreferrer">Discord</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <!-- ==================== [/KHU_VỰC: FOOTER_AND_DISCLAIMER] ==================== -->
+    </div>
+  </div>
+
+  <a class="scroll-to-top rounded" href="#page-top">[Lên đầu]</a>
+
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+  <script src="js/custom.js"></script>
+  <script src="js/sunflower-core.js"></script>
+
+  <!-- ==================== [MÔ_ĐUN: EDITORIAL_PAGE_CONTROLLER] ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      function syncEditorialRoleView() {
+        const sg = window.SunflowerGuild;
+        if (!sg) return;
+        const canShard = sg.hasPermission('canSubmitShard');
+        const canWrite = sg.hasPermission('canWriteNovel');
+
+        document.getElementById('editorial-guest-lock').hidden = canShard || canWrite;
+        document.getElementById('senior-composer-section').hidden = !canWrite;
+        document.getElementById('member-shard-section').hidden = !canShard;
+      }
+
+      function parseLineSegments(lineText) {
+        const segments = [];
+        const regex = /\[\[term:([a-z0-9_]+)\|([^\]]+)\]\]|\*\*([^*]+)\*\*|\*([^*]+)\*/gi;
+        let lastIdx = 0;
+        let m;
+
+        while ((m = regex.exec(lineText)) !== null) {
+          if (m.index > lastIdx) {
+            segments.push({ type: 'text', value: lineText.slice(lastIdx, m.index) });
+          }
+          if (m[1] && m[2]) {
+            segments.push({ type: 'term', key: m[1], label: m[2] });
+          } else if (m[3]) {
+            segments.push({ type: 'bold', value: m[3] });
+          } else if (m[4]) {
+            segments.push({ type: 'italic', value: m[4] });
+          }
+          lastIdx = regex.lastIndex;
+        }
+        if (lastIdx < lineText.length) {
+          segments.push({ type: 'text', value: lineText.slice(lastIdx) });
+        }
+        return segments;
+      }
+
+      function renderEditorPreview(rawText) {
+        const box = document.getElementById('ed-live-preview');
+        const prog = document.getElementById('composer-word-progress');
+        box.textContent = '';
+
+        const pct = Math.min(100, Math.max(10, Math.round((rawText.length / 400) * 100)));
+        prog.style.width = pct + '%';
+
+        const lines = rawText.split('\n').filter(function (l) { return l.trim().length > 0; });
+        if (lines.length === 0) {
+          const hint = document.createElement('small');
+          hint.textContent = 'Bản xem trước an toàn XSS sẽ hiển thị tại đây...';
+          box.appendChild(hint);
+          return;
+        }
+
+        lines.forEach(function (line) {
+          const isQuote = line.trim().startsWith('> ');
+          const clean = isQuote ? line.trim().slice(2) : line.trim();
+          const el = document.createElement(isQuote ? 'blockquote' : 'p');
+
+          parseLineSegments(clean).forEach(function (seg) {
+            if (seg.type === 'bold') {
+              const s = document.createElement('strong');
+              s.textContent = seg.value;
+              el.appendChild(s);
+            } else if (seg.type === 'italic') {
+              const em = document.createElement('em');
+              em.textContent = seg.value;
+              el.appendChild(em);
+            } else if (seg.type === 'term') {
+              const sp = document.createElement('span');
+              sp.className = 'lore-term-btn';
+              sp.textContent = seg.label;
+              el.appendChild(sp);
+            } else {
+              el.appendChild(document.createTextNode(seg.value));
+            }
+          });
+          box.appendChild(el);
+        });
+      }
+
+      function insertFormat(tool) {
+        const ta = document.getElementById('ed-body');
+        const start = ta.selectionStart;
+        const end = ta.selectionEnd;
+        const sel = ta.value.slice(start, end) || 'văn bản';
+        let next = sel;
+
+        if (tool === 'bold') next = '**' + sel + '**';
+        else if (tool === 'italic') next = '*' + sel + '*';
+        else if (tool === 'quote') next = '> ' + sel;
+        else if (tool === 'term') next = '[[term:hima|' + sel + ']]';
+
+        ta.value = ta.value.slice(0, start) + next + ta.value.slice(end);
+        ta.focus();
+        renderEditorPreview(ta.value);
+      }
+
+      function prefillFromShardQuery() {
+        const sg = window.SunflowerGuild;
+        const shardId = new URLSearchParams(window.location.search).get('shardId');
+        if (!shardId) return;
+
+        const shard = sg.state.shards.find(function (s) { return s.id === shardId; });
+        if (!shard) return;
+
+        document.getElementById('ed-stream-label').value = 'Mảnh ký ức (' + shard.authorName + ') • ' + shard.timestamp;
+        document.getElementById('ed-stream-url').value = shard.streamUrl;
+        document.getElementById('ed-body').value = shard.note;
+        document.getElementById('composer-status-label').textContent = 'Đang biên tập từ Mảnh ký ức #' + shard.id;
+        renderEditorPreview(shard.note);
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const sg = window.SunflowerGuild;
+        if (!sg) return;
+
+        syncEditorialRoleView();
+        renderEditorPreview('');
+        prefillFromShardQuery();
+
+        document.querySelectorAll('[data-md-tool]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            insertFormat(btn.getAttribute('data-md-tool'));
+          });
+        });
+
+        document.getElementById('ed-body').addEventListener('input', function (ev) {
+          renderEditorPreview(ev.target.value);
+        });
+
+        document.getElementById('editorial-chapter-form').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          if (!sg.hasPermission('canWriteNovel')) {
+            sg.showToast('Chỉ Hội viên cấp cao hoặc Hội trưởng mới được xuất bản chương.');
+            return;
+          }
+
+          const title = document.getElementById('ed-title').value.trim();
+          const cls = document.getElementById('ed-class').value === 'fanon' ? 'fanon' : 'canon';
+          const refLabel = document.getElementById('ed-stream-label').value.trim();
+          const refUrl = document.getElementById('ed-stream-url').value.trim();
+          const rawBody = document.getElementById('ed-body').value.trim();
+          if (!title || !rawBody) return;
+
+          if (refUrl && !sg.isYouTubeUrl(refUrl)) {
+            sg.showToast('Link YouTube nguồn chưa hợp lệ (phải là youtube.com hoặc youtu.be).');
+            return;
+          }
+
+          const paragraphs = rawBody.split('\n').filter(function (l) {
+            return l.trim().length > 0;
+          }).map(function (line, idx) {
+            const clean = line.trim().startsWith('> ') ? line.trim().slice(2) : line.trim();
+            const segs = parseLineSegments(clean).map(function (s) {
+              return s.type === 'term'
+                ? { type: 'term', key: s.key, label: s.label }
+                : { type: 'text', value: s.value };
+            });
+
+            const pObj = { id: 'p_ed_' + Date.now() + '_' + idx, segments: segs };
+            if (idx === 0 && refLabel && refUrl) {
+              pObj.streamRef = { label: refLabel, url: refUrl };
+            }
+            return pObj;
+          });
+
+          const newChapter = {
+            id: 'vol1_ch_' + Date.now(),
+            number: sg.state.chapters.length + 1,
+            title: title,
+            classification: cls,
+            authorName: sg.t('role_' + sg.state.currentRole),
+            publishedAt: new Date().toLocaleDateString('vi-VN'),
+            paragraphs: paragraphs
+          };
+
+          sg.state.chapters.push(newChapter);
+          sg.writeStorageJson(sg.STORAGE_KEYS.CHAPTERS, sg.state.chapters);
+          sg.showToast('Đã xuất bản chương mới! Đang mở trình đọc...');
+          window.location.href = 'video-page.html?chapter=' + encodeURIComponent(newChapter.id);
+        });
+
+        document.getElementById('page-shard-form').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          if (!sg.hasPermission('canSubmitShard')) {
+            sg.showToast('Chỉ Hội viên trở lên mới được gửi Mảnh ký ức.');
+            return;
+          }
+          const url = document.getElementById('pg-shard-url').value.trim();
+          const ts = document.getElementById('pg-shard-time').value.trim();
+          const note = document.getElementById('pg-shard-note').value.trim();
+
+          if (!sg.isYouTubeUrl(url)) {
+            sg.showToast('Link YouTube chưa hợp lệ.');
+            return;
+          }
+
+          sg.state.shards.unshift({
+            id: 'shard_' + Date.now(),
+            authorName: sg.state.currentUser.displayName,
+            streamUrl: url,
+            timestamp: ts,
+            note: note,
+            status: 'pending',
+            createdAt: new Date().toLocaleDateString('vi-VN')
+          });
+          sg.writeStorageJson(sg.STORAGE_KEYS.SHARDS, sg.state.shards);
+          ev.target.reset();
+          sg.showToast('Đã gửi Mảnh ký ức vào hàng chờ duyệt tại trang Quản trị.');
+        });
+
+        document.addEventListener('sunflower:roleChanged', syncEditorialRoleView);
+      });
+    })();
+  </script>
+  <!-- ==================== [/MÔ_ĐUN: EDITORIAL_PAGE_CONTROLLER] ==================== -->
+</body>
+</html>

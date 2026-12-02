@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" data-story-mode="false" data-font-size="md">
+<!-- ==================== [KHU_VỰC: HEAD_META_VA_TAB_ICON] ==================== -->
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Đăng ký tài khoản thành viên Công hội Hoa Hướng Dương">
+  <title>Đăng ký — Công hội Hoa Hướng Dương</title>
+
+  <!-- [ĐIỂM CHỜ TÍCH HỢP / HOOK]: TAB ICON (FAVICON)
+       Chừa trống theo quy chuẩn Text-First. Sau này gắn đường dẫn icon tại đây:
+       <link rel="icon" type="image/png" href="./assets/tab-icon.png"> -->
+
+  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/osahan.css" rel="stylesheet">
+  <link href="css/sunflower-theme.css" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/owl-carousel/owl.carousel.css">
+  <link rel="stylesheet" href="vendor/owl-carousel/owl.theme.css">
+</head>
+<!-- ==================== [/KHU_VỰC: HEAD_META_VA_TAB_ICON] ==================== -->
+
+<body class="login-main-body" data-page="register">
+  <!-- ==================== [KHU_VỰC: AUTH_REGISTER_PORTAL] ==================== -->
+  <section class="login-main-wrapper">
+    <div class="container-fluid pl-0 pr-0">
+      <div class="row no-gutters">
+        <div class="col-md-5 p-4 p-md-5 bg-white full-height d-flex flex-column justify-content-center">
+          <div class="login-main-left w-100">
+            <div class="d-flex align-items-center justify-content-between mb-4">
+              <a href="index.html" class="small font-weight-bold">[Về Trang chủ]</a>
+              <!-- [HÀNH ĐỘNG]: Mở Modal Cài đặt 2 tầng ngay tại trang đăng ký.
+                   [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+                   [KẾT QUẢ]: Đổi Theme hoặc Ngôn ngữ tức thì. -->
+              <button type="button" class="btn btn-sm btn-outline-primary" data-open-settings="true" data-i18n="nav_settings">Cài đặt</button>
+            </div>
+
+            <div class="text-center mb-4 pt-2">
+              <!-- [HÀNH ĐỘNG]: Bấm 5 lần liên tiếp vào logo chữ để kích hoạt Easter Egg.
+                   [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+                   [KẾT QUẢ]: Bung ánh sáng vàng và lời chúc từ Su kem. -->
+              <button type="button" id="guild-logo-btn" class="logo-text-btn mb-3" data-slot="guild-logo">
+                <span class="text-icon-slot" data-i18n="slot_logo_tag">[LOGO CÔNG HỘI]</span>
+                <span data-i18n="brand_title">Công hội Hoa Hướng Dương</span>
+              </button>
+              <h1 class="h5 font-weight-bold mb-2">Gia nhập Công hội Hoa Hướng Dương</h1>
+              <p class="small">Tạo tài khoản Hội viên Hima để cùng lưu trữ ký ức stream của Suki Yukoshi.</p>
+            </div>
+
+            <!-- [ĐIỂM CHỜ TÍCH HỢP / HOOK]: SUPABASE AUTH SIGN-UP
+                 Khi đấu nối backend thật, gọi supabase.auth.signUp() và trigger tạo hồ sơ trong bảng profiles. -->
+            <form id="guild-register-form">
+              <div class="form-group">
+                <label for="reg-name">Biệt danh Hima hiển thị</label>
+                <input type="text" id="reg-name" class="form-control" required placeholder="Hima Ánh Dương">
+              </div>
+              <div class="form-group">
+                <label for="reg-email">Email hoặc Tài khoản Discord</label>
+                <input type="text" id="reg-email" class="form-control" required placeholder="hima@example.com">
+              </div>
+              <div class="form-group">
+                <label for="reg-password">Mật khẩu (tối thiểu 6 ký tự)</label>
+                <input type="password" id="reg-password" class="form-control" minlength="6" required placeholder="Nhập mật khẩu">
+              </div>
+              <div class="mt-4">
+                <!-- [HÀNH ĐỘNG]: Gọi handleRegisterDemo(event) tạo tài khoản thử nghiệm vai trò Hội viên.
+                     [QUYỀN TRUY CẬP]: Khách (guest).
+                     [KẾT QUẢ]: Kích hoạt vai trò 'member' trong localStorage và chuyển về account.html. -->
+                <button type="submit" class="btn btn-primary btn-block btn-lg">Đăng ký Tham gia</button>
+              </div>
+            </form>
+
+            <div class="text-center mt-4">
+              <p class="small mb-0">Đã có tài khoản? <a href="login.html">Đăng nhập ngay</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-7 d-flex align-items-center justify-content-center p-4">
+          <div class="login-main-right bg-white p-4 p-md-5 w-100">
+            <div class="owl-carousel owl-carousel-login">
+              <div class="item">
+                <div class="carousel-login-card text-center">
+                  <div class="media-text-slot mb-3" data-media-slot="reg-slide-1">
+                    <span class="media-text-slot__tag">[ĐÓNG GÓP MẢNH KÝ ỨC]</span>
+                    <strong class="media-text-slot__title">Cùng Biên Soạn Biên Niên Sử</strong>
+                  </div>
+                  <h5 class="mb-2">Ghi Lại Từng Khoảnh Khắc Stream</h5>
+                  <p class="mb-0 small">Chỉ cần gửi link stream và timestamp, các Sử gia (Senior) sẽ giúp bạn chuyển thể thành chương truyện.</p>
+                </div>
+              </div>
+              <div class="item">
+                <div class="carousel-login-card text-center">
+                  <div class="media-text-slot mb-3" data-media-slot="reg-slide-2">
+                    <span class="media-text-slot__tag">[7 QUY TẮC HIMA]</span>
+                    <strong class="media-text-slot__title">Văn Minh &amp; Tôn Trọng</strong>
+                  </div>
+                  <h5 class="mb-2">Cộng Đồng An Toàn, Ấm Áp</h5>
+                  <p class="mb-0 small">Không doxx, không spoiler, không tiêu cực — luôn giữ trọn vẹn tinh thần vui vẻ cùng Suki.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== [/KHU_VỰC: AUTH_REGISTER_PORTAL] ==================== -->
+
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+  <script src="vendor/owl-carousel/owl.carousel.js"></script>
+  <script src="js/custom.js"></script>
+  <script src="js/sunflower-core.js"></script>
+
+  <!-- ==================== [MÔ_ĐUN: AUTH_REGISTER_CONTROLLER] ==================== -->
+  <script>
+    (function () {
+  'use strict';
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const sg = window.SunflowerGuild;
+    if (!sg) return;
+
+    document.getElementById('guild-register-form').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      if (!name || !email) return;
+
+      // [ĐIỂM CHỜ TÍCH HỢP / HOOK]: SUPABASE AUTH SIGN-UP
+      // Khi nối Supabase thật: Edge Function gọi supabase.auth.signUp() và guild_sec.generate_hex6_id()
+      // để gán ID 6 ký tự hex phân biệt hoa/thường cho tài khoản mới.
+      sg.showToast('Chưa đấu nối Supabase Auth — hãy gắn Edge Function đăng ký & cấp mã ID 6 ký tự từ [SQL_MỤC_1].');
+    });
+  });
+})();
+  </script>
+  <!-- ==================== [/MÔ_ĐUN: AUTH_REGISTER_CONTROLLER] ==================== -->
+</body>
+</html>

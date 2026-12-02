@@ -1,0 +1,444 @@
+/* ==================== [GIAO_DIỆN: DESIGN_TOKENS_VA_CHU_DE] ==================== */
+/* Hệ thống biến màu Công hội Hoa Hướng Dương:
+   - Light Mode (Mặc định): nền #FFFFFF, thẻ #F8FAFC, vàng chủ đạo #F59E0B.
+   - Dark Mode: nền xanh than #131722 & #1C2232 (tuyệt đối không dùng #000000), vàng trầm #D9921E.
+   - Story Mode: chỉ phủ ánh vàng huyền bí + hạt sáng lên khung đọc .novel-reader-frame.
+   - Cỡ chữ 3 mức: sm / md (mặc định) / lg. */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+:root {
+  --font-display: 'Plus Jakarta Sans', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-novel: 'Be Vietnam Pro', Georgia, serif;
+
+  --font-scale: 1;
+  --text-xs: calc(0.75rem * var(--font-scale));
+  --text-sm: calc(0.875rem * var(--font-scale));
+  --text-base: calc(0.95rem * var(--font-scale));
+  --text-lg: calc(1.1rem * var(--font-scale));
+  --text-xl: calc(1.25rem * var(--font-scale));
+  --text-2xl: calc(1.5rem * var(--font-scale));
+
+  --bg-page: #FFFFFF;
+  --bg-surface: #F8FAFC;
+  --bg-elevated: #FFFFFF;
+  --bg-nav: rgba(255, 255, 255, 0.94);
+  --bg-sidebar: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%);
+  --sidebar-text: #78350F;
+  --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  --text-primary: #1E293B;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  --accent-primary: #F59E0B;
+  --accent-hover: #D97706;
+  --accent-soft: #FEF3C7;
+  --accent-text: #92400E;
+  --accent-on-primary: #451A03;
+
+  --status-live: #DC2626;
+  --status-live-soft: #FEE2E2;
+  --badge-canon-bg: #FEF3C7;
+  --badge-canon-text: #B45309;
+  --badge-fanon-bg: #E0F2FE;
+  --badge-fanon-text: #0369A1;
+
+  --story-surface-bg: var(--bg-elevated);
+  --story-overlay-gradient: none;
+  --story-border-glow: var(--border-subtle);
+  --story-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+
+  --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+}
+
+html[data-theme="dark"] {
+  --bg-page: #131722;
+  --bg-surface: #1C2232;
+  --bg-elevated: #232B3E;
+  --bg-nav: rgba(19, 23, 34, 0.94);
+  --bg-sidebar: linear-gradient(180deg, #1C2232 0%, #171C2A 100%);
+  --sidebar-text: #E2E8F0;
+  --border-subtle: #2B344B;
+  --border-strong: #3B4663;
+
+  --text-primary: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+
+  --accent-primary: #D9921E;
+  --accent-hover: #EAA834;
+  --accent-soft: rgba(217, 146, 30, 0.18);
+  --accent-text: #FCD34D;
+  --accent-on-primary: #131722;
+
+  --status-live: #F87171;
+  --status-live-soft: rgba(248, 113, 113, 0.16);
+  --badge-canon-bg: rgba(217, 146, 30, 0.22);
+  --badge-canon-text: #FCD34D;
+  --badge-fanon-bg: rgba(56, 189, 248, 0.16);
+  --badge-fanon-text: #7DD3FC;
+
+  --shadow-card: 0 8px 24px rgba(10, 14, 24, 0.36);
+}
+
+html[data-story-mode="true"] .novel-reader-frame {
+  --story-surface-bg: #FFFBEB;
+  --story-overlay-gradient: radial-gradient(circle at top right, rgba(245, 158, 11, 0.18), transparent 60%),
+                            linear-gradient(180deg, rgba(254, 243, 199, 0.48) 0%, rgba(255, 251, 235, 0.90) 100%);
+  --story-border-glow: rgba(245, 158, 11, 0.65);
+  --story-shadow: 0 0 36px rgba(245, 158, 11, 0.22);
+}
+
+html[data-theme="dark"][data-story-mode="true"] .novel-reader-frame {
+  --story-surface-bg: #1C2232;
+  --story-overlay-gradient: radial-gradient(circle at top right, rgba(217, 146, 30, 0.20), transparent 60%),
+                            linear-gradient(180deg, rgba(217, 146, 30, 0.12) 0%, rgba(28, 34, 50, 0.96) 100%);
+  --story-border-glow: rgba(217, 146, 30, 0.55);
+  --story-shadow: 0 0 40px rgba(217, 146, 30, 0.18);
+}
+
+html[data-font-size="sm"] { --font-scale: 0.88; }
+html[data-font-size="md"] { --font-scale: 1; }
+html[data-font-size="lg"] { --font-scale: 1.15; }
+/* ==================== [/GIAO_DIỆN: DESIGN_TOKENS_VA_CHU_DE] ==================== */
+
+/* ==================== [GIAO_DIỆN: GUILD_COMPONENTS_VA_MODALS] ==================== */
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+}
+
+a { color: var(--accent-hover); }
+a:hover { color: var(--accent-primary); }
+
+.bg-white { background-color: var(--bg-surface) !important; color: var(--text-primary) !important; }
+.text-dark { color: var(--text-primary) !important; }
+.text-muted, .text-gray, small { color: var(--text-muted) !important; }
+.text-primary { color: var(--accent-hover) !important; }
+.progress { background-color: var(--bg-page); border: 1px solid var(--border-subtle); }
+.progress-bar { background-color: var(--accent-primary) !important; }
+
+.btn-primary,
+.badge-primary,
+.pagination .page-item.active .page-link {
+  background: var(--accent-primary) !important;
+  border-color: var(--accent-primary) !important;
+  color: var(--accent-on-primary) !important;
+  font-weight: 700;
+}
+.btn-primary:hover { background: var(--accent-hover) !important; border-color: var(--accent-hover) !important; }
+.btn-outline-primary { border-color: var(--accent-primary) !important; color: var(--accent-hover) !important; font-weight: 600; }
+.btn-outline-primary:hover { background: var(--accent-primary) !important; color: var(--accent-on-primary) !important; }
+
+.modal-content,
+.dropdown-menu,
+.login-main-right {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-md);
+}
+
+.dropdown-item { color: var(--text-secondary) !important; }
+.dropdown-item:hover, .dropdown-item.active { background-color: var(--accent-soft) !important; color: var(--accent-text) !important; }
+
+.form-control,
+.custom-select {
+  background-color: var(--bg-page) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: var(--radius-sm);
+}
+
+html[data-theme="dark"] .login-main-wrapper {
+  background: linear-gradient(135deg, #131722 0%, #1C2232 100%);
+}
+
+.sg-role-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  margin: 4px;
+}
+
+.sg-role-pill {
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+.sg-role-pill.is-active {
+  background-color: var(--accent-primary);
+  color: var(--accent-on-primary);
+}
+
+.sg-hero-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-primary);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 22px;
+}
+
+.sg-live-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+.sg-live-badge.is-live { background-color: var(--status-live-soft); color: var(--status-live); }
+.sg-live-badge.is-upcoming { background-color: var(--accent-soft); color: var(--accent-text); }
+
+.sg-countdown-box {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  color: var(--accent-hover);
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  text-align: center;
+  margin: 10px 0;
+}
+
+.novel-reader-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--story-surface-bg) !important;
+  background-image: var(--story-overlay-gradient);
+  border: 1px solid var(--story-border-glow) !important;
+  box-shadow: var(--story-shadow) !important;
+}
+
+.novel-reader-inner { position: relative; z-index: 2; }
+.novel-reader-body { font-family: var(--font-novel); font-size: var(--text-lg); line-height: 1.85; max-height: 520px; overflow-y: auto; padding-right: 6px; }
+.novel-paragraph { margin-bottom: 1.15rem; padding: 8px 10px; border-radius: var(--radius-sm); border-left: 3px solid transparent; }
+.novel-paragraph.is-bookmarked { border-left-color: var(--accent-primary); background-color: var(--accent-soft); }
+
+.lore-term-btn {
+  display: inline;
+  padding: 1px 5px;
+  border: none;
+  border-bottom: 2px dashed var(--accent-primary);
+  border-radius: 4px;
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 700;
+  cursor: help;
+}
+
+.inline-stream-ref {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-page);
+  color: var(--text-secondary) !important;
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.classification-pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+.classification-pill.canon { background-color: var(--badge-canon-bg); color: var(--badge-canon-text); }
+.classification-pill.fanon { background-color: var(--badge-fanon-bg); color: var(--badge-fanon-text); }
+
+.sg-comment-card,
+.sg-queue-item {
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 10px;
+}
+
+.sg-lock-notice {
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-strong);
+  background-color: var(--bg-page);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.sg-member-empty-slot {
+  min-height: 150px;
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px;
+  color: var(--text-muted);
+}
+
+.sg-settings-tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px; margin-bottom: 14px; }
+.sg-settings-tab-btn { padding: 6px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background-color: var(--bg-page); color: var(--text-secondary); font-weight: 600; cursor: pointer; }
+.sg-settings-tab-btn.is-active { background-color: var(--accent-primary); color: var(--accent-on-primary); border-color: var(--accent-primary); }
+.sg-setting-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border-subtle); }
+.sg-seg-btn { padding: 5px 11px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background-color: var(--bg-page); color: var(--text-primary); font-size: var(--text-xs); font-weight: 600; cursor: pointer; }
+.sg-seg-btn.is-active { background-color: var(--accent-primary); color: var(--accent-on-primary); border-color: var(--accent-primary); }
+/* ==================== [/GIAO_DIỆN: GUILD_COMPONENTS_VA_MODALS] ==================== */
+
+/* ==================== [GIAO_DIỆN: TEXT_SLOTS_VA_CHIA_MUC] ==================== */
+.text-icon-slot {
+  display: inline-block;
+  padding: 1px 5px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 4px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+  line-height: 1.3;
+  vertical-align: middle;
+}
+
+.logo-text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--accent-primary);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.media-text-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 112px;
+  padding: 12px;
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-page);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.media-text-slot__tag { font-size: var(--text-xs); font-weight: 700; background-color: var(--accent-soft); color: var(--accent-text); padding: 2px 8px; border-radius: var(--radius-pill); }
+.media-text-slot__title { font-size: var(--text-sm); font-weight: 600; color: var(--text-primary); }
+.media-text-slot__hint { font-size: var(--text-xs); color: var(--text-muted); }
+
+.text-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.text-divider::before, .text-divider::after { content: ""; flex: 1; height: 1px; background-color: var(--border-subtle); }
+/* ==================== [/GIAO_DIỆN: TEXT_SLOTS_VA_CHIA_MUC] ==================== */
+
+/* ==================== [GIAO_DIỆN: HUY_HIEU_VA_CHUYEN_DONG] ==================== */
+#sunflower-particles-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+#story-particles-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; opacity: 0; transition: opacity 0.3s ease; }
+html[data-story-mode="true"] #story-particles-canvas { opacity: 1; }
+
+@keyframes membershipShimmer {
+  0% { transform: translateX(-140%) skewX(-20deg); opacity: 0; }
+  35% { opacity: 0.85; }
+  70% { transform: translateX(180%) skewX(-20deg); opacity: 0; }
+  100% { transform: translateX(180%) skewX(-20deg); opacity: 0; }
+}
+
+.member-sunflower-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #F59E0B, #FBBF24);
+  color: #451A03;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.28);
+}
+
+.member-sunflower-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+  animation: membershipShimmer 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes logoSunburst {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65); }
+  100% { box-shadow: 0 0 0 22px rgba(245, 158, 11, 0); }
+}
+
+.logo-text-btn.is-easter-burst { animation: logoSunburst 0.85s ease-out; }
+
+.lore-tooltip-popover {
+  position: fixed;
+  z-index: 1060;
+  max-width: 300px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--accent-primary);
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+}
+
+.sg-toast-region { position: fixed; right: 16px; bottom: 16px; z-index: 1080; display: flex; flex-direction: column; gap: 8px; max-width: 350px; }
+.sg-toast-item { padding: 10px 14px; border-radius: var(--radius-sm); background-color: var(--bg-elevated); border: 1px solid var(--border-strong); border-left: 4px solid var(--accent-primary); color: var(--text-primary); box-shadow: var(--shadow-card); font-size: var(--text-sm); }
+
+@media (prefers-reduced-motion: reduce) {
+  .member-sunflower-badge::after,
+  .logo-text-btn.is-easter-burst { animation: none; }
+}
+/* ==================== [/GIAO_DIỆN: HUY_HIEU_VA_CHUYEN_DONG] ==================== */

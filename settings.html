@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" data-story-mode="false" data-font-size="md">
+<!-- ==================== [KHU_VỰC: HEAD_META_VA_TAB_ICON] ==================== -->
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Hệ thống Cài đặt 2 tầng của Công hội Hoa Hướng Dương">
+  <title>Cài đặt — Công hội Hoa Hướng Dương</title>
+
+  <!-- [ĐIỂM CHỜ TÍCH HỢP / HOOK]: TAB ICON (FAVICON)
+       Chừa trống theo quy chuẩn Text-First. Sau này gắn đường dẫn icon tại đây:
+       <link rel="icon" type="image/png" href="./assets/tab-icon.png"> -->
+
+  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/osahan.css" rel="stylesheet">
+  <link href="css/sunflower-theme.css" rel="stylesheet">
+</head>
+<!-- ==================== [/KHU_VỰC: HEAD_META_VA_TAB_ICON] ==================== -->
+
+<body id="page-top" data-page="settings">
+  <!-- ==================== [KHU_VỰC: NAVBAR_AND_ROLE_SWITCHER] ==================== -->
+  <nav class="navbar navbar-expand navbar-light static-top osahan-nav sticky-top">
+    <!-- [HÀNH ĐỘNG]: Thu gọn hoặc mở rộng sidebar bên trái.
+         [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+         [KẾT QUẢ]: Thay đổi hiển thị cột điều hướng trái. -->
+    <button class="btn btn-link btn-sm order-1 order-sm-0" id="sidebarToggle" type="button">
+      <span class="text-icon-slot">[Menu]</span>
+    </button>
+
+    <!-- [HÀNH ĐỘNG]: Bấm 5 lần liên tiếp vào logo chữ để kích hoạt Easter Egg.
+         [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+         [KẾT QUẢ]: Bung hạt sáng và lời chúc từ Su kem. -->
+    <button type="button" id="guild-logo-btn" class="logo-text-btn ml-2 mr-2" data-slot="guild-logo">
+      <span class="text-icon-slot" data-i18n="slot_logo_tag">[LOGO CÔNG HỘI]</span>
+      <span class="d-none d-md-inline" data-i18n="brand_title">Công hội Hoa Hướng Dương</span>
+    </button>
+
+    <ul class="navbar-nav ml-auto osahan-right-navbar">
+      <li class="nav-item d-none d-lg-flex align-items-center">
+        <div class="sg-role-bar" role="group" aria-label="Thanh chuyển vai trò kiểm thử">
+          <span class="small font-weight-bold mr-1" data-i18n="role_sim_label">Vai trò thử:</span>
+          <!-- [HÀNH ĐỘNG]: Chuyển vai trò kiểm thử để kiểm tra ngay Tab 2 Chỉnh sửa (khóa với Khách, mở với Hội viên+).
+               [QUYỀN TRUY CẬP]: Công cụ kiểm thử toàn cục.
+               [KẾT QUẢ]: Cập nhật hiển thị Tab 2 ngay lập tức. -->
+          <button type="button" class="sg-role-pill is-active" data-role-switch="guest" data-i18n="role_guest">Khách</button>
+          <button type="button" class="sg-role-pill" data-role-switch="member" data-i18n="role_member">Hội viên</button>
+          <button type="button" class="sg-role-pill" data-role-switch="senior" data-i18n="role_senior">Hội viên cấp cao</button>
+          <button type="button" class="sg-role-pill" data-role-switch="leader" data-i18n="role_leader">Hội trưởng</button>
+        </div>
+      </li>
+      <li class="nav-item mx-1">
+        <a class="nav-link" href="upload.html">
+          <span class="text-icon-slot">[Huy hiệu]</span>
+          <span class="d-none d-sm-inline" data-i18n="nav_upload_membership">Nộp Membership</span>
+        </a>
+      </li>
+      <li class="nav-item mx-1">
+        <!-- [HÀNH ĐỘNG]: Gọi openSettingsModal() mở Modal Cài đặt 2 tầng.
+             [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+             [KẾT QUẢ]: Mở Modal Cài đặt đồng bộ 2 chiều với trang Cài đặt. -->
+        <button type="button" class="btn btn-sm btn-primary my-1" data-open-settings="true" data-i18n="nav_settings">Cài đặt</button>
+      </li>
+    </ul>
+  </nav>
+  <!-- ==================== [/KHU_VỰC: NAVBAR_AND_ROLE_SWITCHER] ==================== -->
+
+  <div id="wrapper">
+    <!-- ==================== [KHU_VỰC: SIDEBAR_NAVIGATION] ==================== -->
+    <ul class="sidebar navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" href="index.html">
+          <span class="text-icon-slot">[Nhà]</span>
+          <span data-i18n="nav_home">Trang chủ &amp; Live</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="single-channel.html">
+          <span class="text-icon-slot">[Suki]</span>
+          <span data-i18n="nav_profile">Hồ sơ Suki</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="categories.html">
+          <span class="text-icon-slot">[Kho]</span>
+          <span data-i18n="nav_categories">Kho 650+ Streams</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="video-page.html">
+          <span class="text-icon-slot">[LN]</span>
+          <span data-i18n="nav_novel">Light Novel</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="history-page.html">
+          <span class="text-icon-slot">[Đọc dở]</span>
+          <span data-i18n="nav_history">Lịch sử đọc</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="channels.html">
+          <span class="text-icon-slot">[Hima]</span>
+          <span data-i18n="nav_channels">Thành viên &amp; Fanart</span>
+        </a>
+      </li>
+      <li class="nav-item" data-requires-perm="canSubmitShard">
+        <a class="nav-link" href="upload-video.html">
+          <span class="text-icon-slot">[Soạn]</span>
+          <span data-i18n="nav_editorial">Soạn &amp; Mảnh ký ức</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="subscriptions.html">
+          <span class="text-icon-slot">[Duyệt]</span>
+          <span data-i18n="nav_subscriptions">Quản trị &amp; Theo dõi</span>
+        </a>
+      </li>
+      <li class="nav-item active">
+        <a class="nav-link" href="settings.html">
+          <span class="text-icon-slot">[Cài đặt]</span>
+          <span data-i18n="nav_settings">Cài đặt</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="blank.html">
+          <span class="text-icon-slot">[Luật]</span>
+          <span data-i18n="nav_rules">Quy tắc &amp; Bản quyền</span>
+        </a>
+      </li>
+    </ul>
+    <!-- ==================== [/KHU_VỰC: SIDEBAR_NAVIGATION] ==================== -->
+
+    <div id="content-wrapper">
+      <!-- ==================== [KHU_VỰC: SETTINGS_2_TIER_PAGE] ==================== -->
+      <div class="container-fluid upload-details">
+        <div class="row">
+          <div class="col-lg-9 mx-auto">
+            <div class="box">
+              <div class="d-flex flex-wrap align-items-center justify-content-between mb-3">
+                <h1 class="h4 font-weight-bold mb-0" data-i18n="settings_modal_title">Cài đặt Hệ thống</h1>
+                <span class="text-icon-slot">[Tự động lưu vào localStorage]</span>
+              </div>
+
+              <div class="sg-settings-tabs" role="tablist">
+                <!-- [HÀNH ĐỘNG]: Chuyển sang Tab 1 Cài đặt chung.
+                     [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+                     [KẾT QUẢ]: Hiển thị tùy chọn giao diện, Story Mode, cỡ chữ, ngôn ngữ và tiện ích. -->
+                <button type="button" id="page-tab-general-btn" class="sg-settings-tab-btn is-active" data-page-settings-tab="general" data-i18n="settings_tab_general">Cài đặt chung</button>
+
+                <!-- [HÀNH ĐỘNG]: Chuyển sang Tab 2 Chỉnh sửa.
+                     [QUYỀN TRUY CẬP]: Khóa nếu là Khách (guest); mở khung chờ nếu là Hội viên (member) trở lên.
+                     [KẾT QUẢ]: Hiển thị nhắc đăng nhập với Khách hoặc [KHU_VỰC: MEMBER_CUSTOMIZATION_SLOT] trống với Hội viên+. -->
+                <button type="button" id="page-tab-customize-btn" class="sg-settings-tab-btn" data-page-settings-tab="customize" data-i18n="settings_tab_customize">Chỉnh sửa</button>
+              </div>
+
+              <!-- Tab 1: Cài đặt chung -->
+              <div id="page-panel-general">
+                <div class="sg-setting-row">
+                  <div>
+                    <strong class="d-block" data-i18n="settings_theme_label">Chế độ hiển thị</strong>
+                    <small>Light Mode (#FFFFFF / #F8FAFC / #F59E0B) • Dark Mode xanh than (#131722 / #1C2232 / #D9921E)</small>
+                  </div>
+                  <div>
+                    <!-- [HÀNH ĐỘNG]: Gọi updateSetting('theme', 'light').
+                         [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+                         [KẾT QUẢ]: Chuyển toàn trang sang Light Mode và lưu vào localStorage. -->
+                    <button type="button" class="sg-seg-btn mr-1" data-theme-option="light" data-i18n="settings_theme_light">Sáng (Light)</button>
+
+                    <!-- [HÀNH ĐỘNG]: Gọi updateSetting('theme', 'dark').
+                         [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+                         [KẾT QUẢ]: Chuyển toàn trang sang Dark Mode xanh than dịu mắt và lưu vào localStorage. -->
+                    <button type="button" class="sg-seg-btn" data-theme-option="dark" data-i18n="settings_theme_dark">Tối (Dark)</button>
+                  </div>
+                </div>
+
+                <div class="sg-setting-row">
+                  <div>
+                    <label class="mb-0 d-flex align-items-center font-weight-bold" for="page-setting-story-mode">
+                      <input type="checkbox" id="page-setting-story-mode" class="mr-2">
+                      <span data-i18n="settings_story_mode">Chế độ Đọc Truyện (Story Mode)</span>
+                    </label>
+                    <small data-i18n="settings_story_hint">Chỉ phủ ánh vàng và hạt sáng lên khung đọc Light Novel, không đổi giao diện trang chủ.</small>
+                  </div>
+                  <a href="video-page.html" class="btn btn-outline-primary btn-sm">Mở trình đọc để xem thử</a>
+                </div>
+
+                <div class="sg-setting-row">
+                  <strong data-i18n="settings_font_size">Cỡ chữ toàn trang</strong>
+                  <div>
+                    <!-- [HÀNH ĐỘNG]: Gọi updateSetting('fontSize', 'sm' | 'md' | 'lg').
+                         [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+                         [KẾT QUẢ]: Điều chỉnh tỷ lệ cỡ chữ toàn trang (Nhỏ / Vừa / Lớn) và lưu vào localStorage. -->
+                    <button type="button" class="sg-seg-btn mr-1" data-font-option="sm" data-i18n="font_sm">Nhỏ</button>
+                    <button type="button" class="sg-seg-btn mr-1" data-font-option="md" data-i18n="font_md">Vừa</button>
+                    <button type="button" class="sg-seg-btn" data-font-option="lg" data-i18n="font_lg">Lớn</button>
+                  </div>
+                </div>
+
+                <div class="sg-setting-row">
+                  <label for="page-setting-language-select" class="mb-0"><strong data-i18n="settings_lang">Ngôn ngữ giao diện</strong></label>
+                  <select id="page-setting-language-select" class="custom-select w-auto">
+                    <option value="vi">Tiếng Việt</option>
+                    <option value="en">English (US)</option>
+                  </select>
+                </div>
+
+                <div class="sg-setting-row">
+                  <label class="mb-0 d-flex align-items-center font-weight-bold" for="page-setting-motion-toggle">
+                    <input type="checkbox" id="page-setting-motion-toggle" class="mr-2">
+                    <span data-i18n="settings_motion">Hiệu ứng hạt sáng nền</span>
+                  </label>
+                </div>
+
+                <div class="sg-setting-row">
+                  <label class="mb-0 d-flex align-items-center font-weight-bold" for="page-setting-autosave-toggle">
+                    <input type="checkbox" id="page-setting-autosave-toggle" class="mr-2">
+                    <span data-i18n="settings_autosave">Tự động lưu vị trí đọc truyện</span>
+                  </label>
+                </div>
+
+                <div class="sg-setting-row">
+                  <label class="mb-0 d-flex align-items-center font-weight-bold" for="page-setting-streamref-toggle">
+                    <input type="checkbox" id="page-setting-streamref-toggle" class="mr-2">
+                    <span data-i18n="settings_stream_ref">Hiển thị mốc nguồn stream trong dòng</span>
+                  </label>
+                </div>
+
+                <div class="mt-3 text-right">
+                  <!-- [HÀNH ĐỘNG]: Khôi phục toàn bộ cài đặt Tab 1 về giá trị mặc định.
+                       [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+                       [KẾT QUẢ]: Đặt lại Light Mode, cỡ chữ Vừa, Tiếng Việt và bật 3 công tắc tiện ích. -->
+                  <button type="button" id="page-reset-settings-btn" class="btn btn-outline-primary btn-sm">Khôi phục mặc định</button>
+                </div>
+              </div>
+
+              <!-- Tab 2: Chỉnh sửa (Member+) -->
+              <div id="page-panel-customize" hidden>
+                <div id="page-customize-guest-notice" class="sg-lock-notice">
+                  <p class="mb-2" data-i18n="customize_guest_locked">Khu vực này dành riêng cho Hội viên (Member trở lên). Vui lòng đăng nhập hoặc chọn vai trò Hội viên để mở khóa.</p>
+                  <a href="login.html" class="btn btn-primary btn-sm">Đi tới trang Đăng nhập</a>
+                </div>
+
+                <div id="page-customize-member-wrapper" hidden>
+                  <!-- ==================== [KHU_VỰC: MEMBER_CUSTOMIZATION_SLOT] ==================== -->
+                  <!-- Để trống nội dung bên trong theo đúng yêu cầu: khung chờ dành riêng cho
+                       tính năng đổi hình nền cá nhân của Hội viên (member+) ở phiên bản sau. -->
+                  <div id="page-member-customization-slot" class="sg-member-empty-slot">
+                    <strong data-i18n="customize_slot_title">[KHU_VỰC: MEMBER_CUSTOMIZATION_SLOT]</strong>
+                    <small data-i18n="customize_slot_desc">Khung chờ trống dành cho tính năng đổi hình nền cá nhân của hội viên ở phiên bản sau.</small>
+                  </div>
+                  <!-- ==================== [/KHU_VỰC: MEMBER_CUSTOMIZATION_SLOT] ==================== -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ==================== [/KHU_VỰC: SETTINGS_2_TIER_PAGE] ==================== -->
+
+      <!-- ==================== [KHU_VỰC: FOOTER_AND_DISCLAIMER] ==================== -->
+      <footer class="sticky-footer">
+        <div class="container">
+          <div class="row no-gutters align-items-center">
+            <div class="col-lg-8 col-sm-12">
+              <p class="mb-1 font-weight-bold">Công hội Hoa Hướng Dương (Hima)</p>
+              <p class="mb-0 small" data-i18n="footer_disclaimer">Trang lưu trữ phi lợi nhuận của cộng đồng Hima. Bản quyền nhân vật, giọng nói, âm nhạc gốc thuộc về Suki Yukoshi và HOJO Studio.</p>
+            </div>
+            <div class="col-lg-4 col-sm-12 text-lg-right mt-2 mt-lg-0">
+              <a class="mr-2" href="https://www.youtube.com/@suki_hojo" target="_blank" rel="noopener noreferrer">YouTube</a>
+              <a class="mr-2" href="https://www.facebook.com/suki.hojo" target="_blank" rel="noopener noreferrer">Fanpage</a>
+              <a href="https://discord.gg/J8g8nujzEA" target="_blank" rel="noopener noreferrer">Discord</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <!-- ==================== [/KHU_VỰC: FOOTER_AND_DISCLAIMER] ==================== -->
+    </div>
+  </div>
+
+  <a class="scroll-to-top rounded" href="#page-top">[Lên đầu]</a>
+
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+  <script src="js/custom.js"></script>
+  <script src="js/sunflower-core.js"></script>
+
+  <!-- ==================== [MÔ_ĐUN: SETTINGS_PAGE_CONTROLLER] ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      function syncPageSettingsControls() {
+        const sg = window.SunflowerGuild;
+        if (!sg) return;
+        const s = sg.state.settings;
+
+        document.getElementById('page-setting-story-mode').checked = Boolean(s.storyMode);
+        document.getElementById('page-setting-language-select').value = s.language;
+        document.getElementById('page-setting-motion-toggle').checked = Boolean(s.enableMotion);
+        document.getElementById('page-setting-autosave-toggle').checked = Boolean(s.autoSaveReadingPos);
+        document.getElementById('page-setting-streamref-toggle').checked = Boolean(s.showInlineStreamRefs);
+
+        const canCustomize = sg.hasPermission('canAccessCustomizeTab');
+        document.getElementById('page-customize-guest-notice').hidden = canCustomize;
+        document.getElementById('page-customize-member-wrapper').hidden = !canCustomize;
+      }
+
+      function switchPageTab(tabKey) {
+        document.getElementById('page-tab-general-btn').classList.toggle('is-active', tabKey === 'general');
+        document.getElementById('page-tab-customize-btn').classList.toggle('is-active', tabKey === 'customize');
+        document.getElementById('page-panel-general').hidden = tabKey !== 'general';
+        document.getElementById('page-panel-customize').hidden = tabKey !== 'customize';
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const sg = window.SunflowerGuild;
+        if (!sg) return;
+
+        syncPageSettingsControls();
+
+        document.querySelectorAll('[data-page-settings-tab]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            switchPageTab(btn.getAttribute('data-page-settings-tab'));
+          });
+        });
+
+        document.querySelectorAll('#page-panel-general [data-theme-option]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            sg.updateSetting('theme', btn.getAttribute('data-theme-option'));
+          });
+        });
+
+        document.querySelectorAll('#page-panel-general [data-font-option]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            sg.updateSetting('fontSize', btn.getAttribute('data-font-option'));
+          });
+        });
+
+        document.getElementById('page-setting-story-mode').addEventListener('change', function (ev) {
+          sg.updateSetting('storyMode', ev.target.checked);
+        });
+        document.getElementById('page-setting-language-select').addEventListener('change', function (ev) {
+          sg.updateSetting('language', ev.target.value);
+        });
+        document.getElementById('page-setting-motion-toggle').addEventListener('change', function (ev) {
+          sg.updateSetting('enableMotion', ev.target.checked);
+        });
+        document.getElementById('page-setting-autosave-toggle').addEventListener('change', function (ev) {
+          sg.updateSetting('autoSaveReadingPos', ev.target.checked);
+        });
+        document.getElementById('page-setting-streamref-toggle').addEventListener('change', function (ev) {
+          sg.updateSetting('showInlineStreamRefs', ev.target.checked);
+        });
+
+        document.getElementById('page-reset-settings-btn').addEventListener('click', function () {
+          sg.updateSetting('theme', 'light');
+          sg.updateSetting('storyMode', false);
+          sg.updateSetting('fontSize', 'md');
+          sg.updateSetting('language', 'vi');
+          sg.updateSetting('enableMotion', true);
+          sg.updateSetting('autoSaveReadingPos', true);
+          sg.updateSetting('showInlineStreamRefs', true);
+          sg.showToast('Đã khôi phục toàn bộ Cài đặt chung về mặc định.');
+        });
+
+        document.addEventListener('sunflower:settingsChanged', syncPageSettingsControls);
+        document.addEventListener('sunflower:roleChanged', syncPageSettingsControls);
+      });
+    })();
+  </script>
+  <!-- ==================== [/MÔ_ĐUN: SETTINGS_PAGE_CONTROLLER] ==================== -->
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" data-story-mode="false" data-font-size="md">
+<!-- ==================== [KHU_VỰC: HEAD_META_VA_TAB_ICON] ==================== -->
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Trình đọc Light Novel tổng hợp từ 600+ buổi stream của Suki Yukoshi — Công hội Hoa Hướng Dương">
+  <title>Light Novel — Công hội Hoa Hướng Dương</title>
+
+  <!-- [ĐIỂM CHỜ TÍCH HỢP / HOOK]: TAB ICON (FAVICON)
+       Chừa trống theo quy chuẩn Text-First. Sau này gắn đường dẫn icon tại đây:
+       <link rel="icon" type="image/png" href="./assets/tab-icon.png"> -->
+
+  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/osahan.css" rel="stylesheet">
+  <link href="css/sunflower-theme.css" rel="stylesheet">
+</head>
+<!-- ==================== [/KHU_VỰC: HEAD_META_VA_TAB_ICON] ==================== -->
+
+<body id="page-top" data-page="novel">
+  <!-- ==================== [KHU_VỰC: NAVBAR_AND_ROLE_SWITCHER] ==================== -->
+  <nav class="navbar navbar-expand navbar-light static-top osahan-nav sticky-top">
+    <!-- [HÀNH ĐỘNG]: Bật/tắt thu gọn thanh bên (.sidebar).
+         [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+         [KẾT QUẢ]: Mở rộng diện tích khung đọc truyện khi thu gọn sidebar. -->
+    <button class="btn btn-link btn-sm order-1 order-sm-0" id="sidebarToggle" type="button">
+      <span class="text-icon-slot">[Menu]</span>
+    </button>
+
+    <!-- [HÀNH ĐỘNG]: Bấm 5 lần liên tiếp vào logo chữ để kích hoạt Easter Egg.
+         [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+         [KẾT QUẢ]: Bung hạt sáng và lời chúc từ Su kem. -->
+    <button type="button" id="guild-logo-btn" class="logo-text-btn ml-2 mr-2" data-slot="guild-logo">
+      <span class="text-icon-slot" data-i18n="slot_logo_tag">[LOGO CÔNG HỘI]</span>
+      <span class="d-none d-md-inline" data-i18n="brand_title">Công hội Hoa Hướng Dương</span>
+    </button>
+
+    <ul class="navbar-nav ml-auto osahan-right-navbar">
+      <li class="nav-item d-none d-lg-flex align-items-center">
+        <div class="sg-role-bar" role="group" aria-label="Thanh chuyển vai trò kiểm thử">
+          <span class="small font-weight-bold mr-1" data-i18n="role_sim_label">Vai trò thử:</span>
+          <!-- [HÀNH ĐỘNG]: Đổi vai trò giả lập giữa Khách / Hội viên / Cấp cao / Hội trưởng.
+               [QUYỀN TRUY CẬP]: Công cụ kiểm thử toàn cục.
+               [KẾT QUẢ]: Mở/khóa tức thì ô bình luận cuối chương, gửi Mảnh ký ức và nút biên tập. -->
+          <button type="button" class="sg-role-pill is-active" data-role-switch="guest" data-i18n="role_guest">Khách</button>
+          <button type="button" class="sg-role-pill" data-role-switch="member" data-i18n="role_member">Hội viên</button>
+          <button type="button" class="sg-role-pill" data-role-switch="senior" data-i18n="role_senior">Hội viên cấp cao</button>
+          <button type="button" class="sg-role-pill" data-role-switch="leader" data-i18n="role_leader">Hội trưởng</button>
+        </div>
+      </li>
+      <li class="nav-item mx-1">
+        <a class="nav-link" href="upload.html">
+          <span class="text-icon-slot">[Huy hiệu]</span>
+          <span class="d-none d-sm-inline" data-i18n="nav_upload_membership">Nộp Membership</span>
+        </a>
+      </li>
+      <li class="nav-item mx-1">
+        <!-- [HÀNH ĐỘNG]: Gọi openSettingsModal() để bật nhanh Story Mode hoặc đổi cỡ chữ ngay lúc đọc.
+             [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+             [KẾT QUẢ]: Mở Modal Cài đặt 2 tầng ngay trên trình đọc Light Novel. -->
+        <button type="button" class="btn btn-sm btn-primary my-1" data-open-settings="true" data-i18n="nav_settings">Cài đặt</button>
+      </li>
+    </ul>
+  </nav>
+  <!-- ==================== [/KHU_VỰC: NAVBAR_AND_ROLE_SWITCHER] ==================== -->
+
+  <div id="wrapper">
+    <!-- ==================== [KHU_VỰC: SIDEBAR_NAVIGATION] ==================== -->
+    <ul class="sidebar navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" href="index.html">
+          <span class="text-icon-slot">[Nhà]</span>
+          <span data-i18n="nav_home">Trang chủ &amp; Live</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="single-channel.html">
+          <span class="text-icon-slot">[Suki]</span>
+          <span data-i18n="nav_profile">Hồ sơ Suki</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="categories.html">
+          <span class="text-icon-slot">[Kho]</span>
+          <span data-i18n="nav_categories">Kho 650+ Streams</span>
+        </a>
+      </li>
+      <li class="nav-item active">
+        <a class="nav-link" href="video-page.html">
+          <span class="text-icon-slot">[LN]</span>
+          <span data-i18n="nav_novel">Light Novel</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="history-page.html">
+          <span class="text-icon-slot">[Đọc dở]</span>
+          <span data-i18n="nav_history">Lịch sử đọc</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="channels.html">
+          <span class="text-icon-slot">[Hima]</span>
+          <span data-i18n="nav_channels">Thành viên &amp; Fanart</span>
+        </a>
+      </li>
+      <li class="nav-item" data-requires-perm="canSubmitShard">
+        <a class="nav-link" href="upload-video.html">
+          <span class="text-icon-slot">[Soạn]</span>
+          <span data-i18n="nav_editorial">Soạn &amp; Mảnh ký ức</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="subscriptions.html">
+          <span class="text-icon-slot">[Duyệt]</span>
+          <span data-i18n="nav_subscriptions">Quản trị &amp; Theo dõi</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="settings.html">
+          <span class="text-icon-slot">[Cài đặt]</span>
+          <span data-i18n="nav_settings">Cài đặt</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="blank.html">
+          <span class="text-icon-slot">[Luật]</span>
+          <span data-i18n="nav_rules">Quy tắc &amp; Bản quyền</span>
+        </a>
+      </li>
+    </ul>
+    <!-- ==================== [/KHU_VỰC: SIDEBAR_NAVIGATION] ==================== -->
+
+    <div id="content-wrapper">
+      <!-- ==================== [KHU_VỰC: LIGHT_NOVEL_HUB] ==================== -->
+      <div class="container-fluid pb-0">
+        <div class="row">
+          <!-- Cột trái: Trình đọc Light Novel, Bình luận & Gửi Mảnh ký ức -->
+          <div class="col-md-8">
+            <div class="single-video-title box mb-3">
+              <div class="d-flex flex-wrap align-items-center justify-content-between" style="gap: 8px;">
+                <span id="reader-classification-badge" class="classification-pill canon">Chính sử (Canon)</span>
+                <div class="d-flex flex-wrap" style="gap: 6px;">
+                  <!-- [HÀNH ĐỘNG]: Gọi saveReadingProgress(true) đánh dấu vị trí đọc hiện tại.
+                       [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+                       [KẾT QUẢ]: Lưu tỷ lệ cuộn chương hiện tại vào localStorage. -->
+                  <button type="button" id="bookmark-pos-btn" class="btn btn-outline-primary btn-sm">Đánh dấu vị trí đọc</button>
+
+                  <!-- [HÀNH ĐỘNG]: Gọi restoreReadingProgress() cuộn lại vị trí đọc đã lưu.
+                       [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+                       [KẾT QUẢ]: Đưa khung đọc về đúng vị trí đọc dở trước đó. -->
+                  <button type="button" id="resume-pos-btn" class="btn btn-primary btn-sm">Đọc tiếp vị trí đã lưu</button>
+                </div>
+              </div>
+
+              <h1 class="h4 font-weight-bold mt-2 mb-1" id="reader-chapter-title">Đang nạp chương...</h1>
+              <p class="mb-0 small" id="reading-progress-status">Chưa có mốc lưu cho chương này.</p>
+            </div>
+
+            <div class="single-video-author box mb-3 d-flex flex-wrap align-items-center justify-content-between" style="gap: 8px;">
+              <div>
+                <div class="d-flex flex-wrap align-items-center" style="gap: 8px;">
+                  <strong id="reader-author-name">Ban Biên Tập Công Hội</strong>
+                  <span class="member-sunflower-badge" data-badge-slot="youtube-membership">[HUY HIỆU HỘI VIÊN]</span>
+                </div>
+                <small id="reader-published-at">Ngày xuất bản</small>
+              </div>
+              <div>
+                <a href="upload-video.html" class="btn btn-outline-primary btn-sm" data-requires-perm="canWriteNovel">Mở Xưởng biên tập chương mới</a>
+              </div>
+            </div>
+
+            <!-- Khung đọc hỗ trợ Story Mode cục bộ (phủ ánh vàng + hạt sáng Canvas chỉ ở vùng này) -->
+            <div class="single-video-info-content box mb-3 novel-reader-frame">
+              <canvas id="story-particles-canvas" aria-hidden="true"></canvas>
+              <div class="novel-reader-inner">
+                <div id="novel-reader-body" class="novel-reader-body"></div>
+                <hr>
+                <h6>Thuật ngữ xuất hiện trong chương (Chạm hoặc di chuột vào từ nổi bật để xem giải thích):</h6>
+                <p class="tags mb-0" id="reader-glossary-tags"></p>
+              </div>
+            </div>
+
+            <!-- Khu vực Bình luận cuối chương -->
+            <div class="box mb-3">
+              <h3 class="h6 font-weight-bold mb-3">Bình luận cuối chương</h3>
+              <div id="chapter-comments-list"></div>
+
+              <div id="comment-guest-lock" class="sg-lock-notice" hidden>
+                <p class="mb-0">Khách chỉ có thể đọc bình luận. Chọn vai trò <strong>Hội viên</strong> trở lên trên thanh điều hướng để gửi bình luận kèm huy hiệu Membership.</p>
+              </div>
+
+              <form id="comment-submit-form" hidden>
+                <div class="form-group mb-2">
+                  <label for="comment-content-input">Cảm nhận của bạn (được lọc an toàn XSS)</label>
+                  <textarea id="comment-content-input" class="form-control" rows="2" maxlength="500" required placeholder="Chia sẻ cảm nhận về chương truyện này..."></textarea>
+                </div>
+                <!-- [HÀNH ĐỘNG]: Gọi handleCommentSubmit(event) thêm bình luận mới.
+                     [QUYỀN TRUY CẬP]: Từ member trở lên (cần bảo vệ thêm bằng RLS khi nối Supabase).
+                     [KẾT QUẢ]: Lưu bình luận an toàn XSS vào localStorage và hiển thị kèm huy hiệu Membership. -->
+                <button type="submit" id="submit-comment-btn" class="btn btn-primary btn-sm">Gửi bình luận</button>
+              </form>
+            </div>
+
+            <!-- Khu vực gửi Mảnh ký ức (Member+) -->
+            <div class="box mb-3">
+              <h3 class="h6 font-weight-bold mb-1">Gửi "Mảnh ký ức" từ Stream</h3>
+              <p class="small mb-3">Đóng góp link stream + mốc thời gian (timestamp) + ghi chú thô để Hội viên cấp cao biên tập thành chương mới.</p>
+
+              <div id="shard-guest-lock" class="sg-lock-notice" hidden>
+                <p class="mb-0">Chức năng gửi Mảnh ký ức chỉ mở cho <strong>Hội viên (Member)</strong> trở lên.</p>
+              </div>
+
+              <form id="memory-shard-form" hidden>
+                <div class="form-group mb-2">
+                  <label for="shard-stream-url">Link YouTube Stream</label>
+                  <input type="url" id="shard-stream-url" class="form-control" required placeholder="https://www.youtube.com/@suki_hojo">
+                </div>
+                <div class="form-group mb-2">
+                  <label for="shard-timestamp">Mốc thời gian (Timestamp)</label>
+                  <input type="text" id="shard-timestamp" class="form-control" required placeholder="01:14:20">
+                </div>
+                <div class="form-group mb-2">
+                  <label for="shard-raw-note">Ghi chú thô về câu chuyện</label>
+                  <textarea id="shard-raw-note" class="form-control" rows="2" maxlength="800" required placeholder="Tóm tắt đoạn Suki kể trên stream..."></textarea>
+                </div>
+                <!-- [HÀNH ĐỘNG]: Gọi handleShardSubmit(event) đưa Mảnh ký ức vào hàng chờ duyệt.
+                     [QUYỀN TRUY CẬP]: Từ member trở lên.
+                     [KẾT QUẢ]: Kiểm tra link YouTube hợp lệ và lưu vào localStorage cho Senior/Leader duyệt. -->
+                <button type="submit" id="submit-shard-btn" class="btn btn-outline-primary btn-sm">Gửi Mảnh ký ức</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Cột phải: Thẻ Nguồn Stream chính & Mục lục chương -->
+          <div class="col-md-4">
+            <div class="box mb-3" id="media-source-card">
+              <div class="media-text-slot mb-2" data-media-slot="chapter-stream-source">
+                <span class="media-text-slot__tag" id="media-card-tag">[NGUỒN STREAM YOUTUBE]</span>
+                <strong class="media-text-slot__title" id="media-card-title">Suki Ch.【HOJO】 — Kho 600+ Streams</strong>
+                <span class="media-text-slot__hint" id="media-card-hint">Khung chờ video / thumbnail stream tham chiếu</span>
+              </div>
+              <a id="media-card-link" href="https://www.youtube.com/@suki_hojo" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm btn-block">Mở kênh YouTube Suki Yukoshi</a>
+            </div>
+
+            <div class="box mb-3">
+              <div class="main-title d-flex flex-wrap align-items-center justify-content-between mb-2">
+                <h6 class="mb-0">Mục lục Chương</h6>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Lọc Chính sử và Dã sử">
+                  <!-- [HÀNH ĐỘNG]: Gọi setChapterFilter('all' | 'canon' | 'fanon').
+                       [QUYỀN TRUY CẬP]: Tất cả cấp bậc (guest+).
+                       [KẾT QUẢ]: Lọc danh sách chương bên cột phải theo phân loại. -->
+                  <button type="button" class="sg-seg-btn is-active" data-chapter-filter="all">Tất cả</button>
+                  <button type="button" class="sg-seg-btn" data-chapter-filter="canon">Chính sử</button>
+                  <button type="button" class="sg-seg-btn" data-chapter-filter="fanon">Dã sử</button>
+                </div>
+              </div>
+              <div id="novel-directory-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ==================== [/KHU_VỰC: LIGHT_NOVEL_HUB] ==================== -->
+
+      <!-- ==================== [KHU_VỰC: FOOTER_AND_DISCLAIMER] ==================== -->
+      <footer class="sticky-footer">
+        <div class="container">
+          <div class="row no-gutters align-items-center">
+            <div class="col-lg-8 col-sm-12">
+              <p class="mb-1 font-weight-bold">Công hội Hoa Hướng Dương (Hima)</p>
+              <p class="mb-0 small" data-i18n="footer_disclaimer">Trang lưu trữ phi lợi nhuận của cộng đồng Hima. Bản quyền nhân vật, giọng nói, âm nhạc gốc thuộc về Suki Yukoshi và HOJO Studio.</p>
+            </div>
+            <div class="col-lg-4 col-sm-12 text-lg-right mt-2 mt-lg-0">
+              <a class="mr-2" href="https://www.youtube.com/@suki_hojo" target="_blank" rel="noopener noreferrer">YouTube</a>
+              <a class="mr-2" href="https://www.facebook.com/suki.hojo" target="_blank" rel="noopener noreferrer">Fanpage</a>
+              <a href="https://discord.gg/J8g8nujzEA" target="_blank" rel="noopener noreferrer">Discord</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <!-- ==================== [/KHU_VỰC: FOOTER_AND_DISCLAIMER] ==================== -->
+    </div>
+  </div>
+
+  <div id="lore-tooltip-popover" class="lore-tooltip-popover" hidden role="tooltip">
+    <strong id="lore-tooltip-term"></strong>
+    <p class="mb-0 mt-1" id="lore-tooltip-summary"></p>
+  </div>
+
+  <a class="scroll-to-top rounded" href="#page-top">[Lên đầu]</a>
+
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+  <script src="js/custom.js"></script>
+  <script src="js/sunflower-core.js"></script>
+
+  <!-- ==================== [MÔ_ĐUN: LIGHT_NOVEL_PAGE_CONTROLLER] ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      let activeChapterId = 'vol1_ch1';
+      let activeFilter = 'all';
+
+      function hideLoreTooltip() {
+        document.getElementById('lore-tooltip-popover').hidden = true;
+      }
+
+      function showLoreTooltip(termKey, anchorEl) {
+        const sg = window.SunflowerGuild;
+        const entry = sg.DATA.GLOSSARY[termKey];
+        if (!entry) return;
+
+        const pop = document.getElementById('lore-tooltip-popover');
+        document.getElementById('lore-tooltip-term').textContent = entry.term;
+        document.getElementById('lore-tooltip-summary').textContent = entry.summary;
+        pop.hidden = false;
+
+        const rect = anchorEl.getBoundingClientRect();
+        const left = Math.min(window.innerWidth - 314, Math.max(12, rect.left));
+        const top = rect.bottom + 125 > window.innerHeight ? Math.max(12, rect.top - 120) : rect.bottom + 6;
+        pop.style.left = left + 'px';
+        pop.style.top = top + 'px';
+      }
+
+      function updateProgressStatusBanner() {
+        const sg = window.SunflowerGuild;
+        const statusEl = document.getElementById('reading-progress-status');
+        const saved = sg.state.readingProgress[activeChapterId];
+        statusEl.textContent = saved
+          ? 'Đã lưu vị trí đọc: ' + saved.percent + '% (' + saved.savedAt + ')'
+          : 'Chưa có vị trí lưu cho chương này.';
+      }
+
+      function saveReadingProgress(manual) {
+        const sg = window.SunflowerGuild;
+        if (!sg.state.settings.autoSaveReadingPos && !manual) return;
+
+        const body = document.getElementById('novel-reader-body');
+        const maxScroll = Math.max(1, body.scrollHeight - body.clientHeight);
+        const percent = Math.round(Math.min(1, Math.max(0, body.scrollTop / maxScroll)) * 100);
+        let nearestIdx = 0;
+
+        body.querySelectorAll('.novel-paragraph').forEach(function (p, idx) {
+          if (p.offsetTop <= body.scrollTop + 48) nearestIdx = idx;
+        });
+
+        sg.state.readingProgress[activeChapterId] = {
+          scrollTop: body.scrollTop,
+          percent: percent,
+          paragraphIndex: nearestIdx,
+          savedAt: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
+        };
+        sg.writeStorageJson(sg.STORAGE_KEYS.PROGRESS, sg.state.readingProgress);
+        updateProgressStatusBanner();
+
+        if (manual) {
+          sg.showToast('Đã đánh dấu vị trí đọc ở mốc ' + percent + '%.');
+        }
+      }
+
+      function restoreReadingProgress() {
+        const sg = window.SunflowerGuild;
+        const body = document.getElementById('novel-reader-body');
+        const saved = sg.state.readingProgress[activeChapterId];
+        body.scrollTop = saved ? (saved.scrollTop || 0) : 0;
+        updateProgressStatusBanner();
+      }
+
+      function renderDirectoryList() {
+        const sg = window.SunflowerGuild;
+        const wrap = document.getElementById('novel-directory-list');
+        wrap.textContent = '';
+
+        const list = sg.state.chapters.filter(function (ch) {
+          return activeFilter === 'all' || ch.classification === activeFilter;
+        });
+
+        list.forEach(function (ch) {
+          const card = document.createElement('div');
+          card.className = 'video-card-list';
+
+          const badge = document.createElement('span');
+          badge.className = 'classification-pill ' + (ch.classification === 'canon' ? 'canon' : 'fanon');
+          badge.textContent = ch.classification === 'canon' ? sg.t('badge_canon') : sg.t('badge_fanon');
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-link p-0 text-left d-block mt-1 font-weight-bold';
+          btn.textContent = ch.title;
+          btn.addEventListener('click', function () {
+            activeChapterId = ch.id;
+            renderChapter();
+            if (sg.state.settings.autoSaveReadingPos) restoreReadingProgress();
+          });
+
+          const meta = document.createElement('small');
+          meta.textContent = ch.authorName + ' • ' + ch.publishedAt;
+
+          card.appendChild(badge);
+          card.appendChild(btn);
+          card.appendChild(meta);
+          wrap.appendChild(card);
+        });
+      }
+
+      function renderComments() {
+        const sg = window.SunflowerGuild;
+        const listEl = document.getElementById('chapter-comments-list');
+        listEl.textContent = '';
+
+        const canComment = sg.hasPermission('canComment');
+        document.getElementById('comment-guest-lock').hidden = canComment;
+        document.getElementById('comment-submit-form').hidden = !canComment;
+
+        const canShard = sg.hasPermission('canSubmitShard');
+        document.getElementById('shard-guest-lock').hidden = canShard;
+        document.getElementById('memory-shard-form').hidden = !canShard;
+
+        const items = sg.state.comments.filter(function (c) {
+          return c.chapterId === activeChapterId;
+        });
+
+        items.forEach(function (cmt) {
+          const card = document.createElement('div');
+          card.className = 'sg-comment-card';
+
+          const header = document.createElement('div');
+          header.className = 'd-flex flex-wrap align-items-center mb-1';
+          header.style.gap = '8px';
+
+          const name = document.createElement('strong');
+          name.textContent = cmt.authorName;
+          header.appendChild(name);
+
+          if (cmt.hasMembershipBadge) {
+            const badge = document.createElement('span');
+            badge.className = 'member-sunflower-badge';
+            badge.setAttribute('data-badge-slot', 'youtube-membership');
+            badge.textContent = '[HUY HIỆU HỘI VIÊN]';
+            header.appendChild(badge);
+          }
+
+          const time = document.createElement('small');
+          time.textContent = cmt.createdAt;
+          header.appendChild(time);
+
+          const body = document.createElement('p');
+          body.className = 'mb-0';
+          body.textContent = cmt.content;
+
+          card.appendChild(header);
+          card.appendChild(body);
+          listEl.appendChild(card);
+        });
+      }
+
+      function renderChapter() {
+        const sg = window.SunflowerGuild;
+        const chapter = sg.state.chapters.find(function (c) {
+          return c.id === activeChapterId;
+        }) || sg.state.chapters[0];
+
+        if (!chapter) return;
+        activeChapterId = chapter.id;
+
+        const badge = document.getElementById('reader-classification-badge');
+        badge.className = 'classification-pill ' + (chapter.classification === 'canon' ? 'canon' : 'fanon');
+        badge.textContent = chapter.classification === 'canon' ? sg.t('badge_canon') : sg.t('badge_fanon');
+
+        document.getElementById('reader-chapter-title').textContent = chapter.title;
+        document.getElementById('reader-author-name').textContent = chapter.authorName;
+        document.getElementById('r
